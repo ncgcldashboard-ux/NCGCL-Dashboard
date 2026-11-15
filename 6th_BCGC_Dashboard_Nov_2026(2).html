@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6th BCGC Dashboard · November 2026 · NCGCL</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap");
+:root{
+  --navy:#035076; --teal1:#0C5F6F; --teal2:#156E67; --teal3:#1E7D60; --teal4:#278B58; --green:#39A949;
+  --bg1:#226281; --bg2:#40738D; --bg3:#5F8598; --bg4:#7D97A3; --neutral:#BABABA;
+  --pale1:#D3E0E6; --pale2:#E9F0F3; --ink:#1A1A1A; --grey:#5B6770; --rule:#D5DCE0; --amber:#B7791F; --red:#B42318;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif; --sans:"Figtree","Google Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;display:flex;align-items:center;gap:28px;padding:0 32px;height:58px;box-shadow:0 1px 0 rgba(255,255,255,.12),0 2px 8px rgba(0,0,0,.12)}
+.top .org{font-family:var(--serif);font-weight:700;font-size:15px;line-height:1.15;white-space:nowrap}
+.top .org small{display:block;font-family:var(--sans);font-weight:500;font-size:10px;opacity:.75;letter-spacing:.5px;text-transform:uppercase;margin-top:2px}
+.top nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:#fff;text-decoration:none;font-size:13px;padding:0 12px;height:58px;display:flex;align-items:center;gap:6px;border-bottom:3px solid transparent;opacity:.78;white-space:nowrap}
+.top nav a:hover{opacity:1;background:rgba(255,255,255,.07)}
+.top nav a.on{opacity:1;border-bottom-color:var(--green);font-weight:600;background:rgba(255,255,255,.08)}
+.top nav a span{opacity:.55;font-variant-numeric:tabular-nums}
+.top .asof{font-size:11px;opacity:.7;white-space:nowrap;text-align:right;line-height:1.35}
+main{margin:0}
+section.slide{scroll-margin-top:58px;min-height:calc(100vh - 58px);padding:48px 64px 40px;border-bottom:1px solid var(--rule);position:relative;max-width:1250px}
+section.slide.dark{background:var(--navy);color:#fff;border-bottom:none}
+.eyebrow{font-size:11.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--grey);font-weight:600;margin-bottom:10px}
+.dark .eyebrow{color:#9CC3D6}
+h1.title,h2.title{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:29px;line-height:1.2;margin:0 0 22px;max-width:980px;letter-spacing:-.2px}
+.dark h1.title{color:#fff;font-size:46px;line-height:1.1}
+.lead{font-size:16px;color:var(--grey);max-width:860px;margin:0 0 22px}
+.takeaway{border-top:1.5px solid var(--navy);margin-top:28px;padding-top:14px;font-family:var(--serif);font-weight:700;color:var(--navy);font-size:19px;line-height:1.3;max-width:1000px}
+.source{font-size:11px;color:var(--grey);margin-top:14px;line-height:1.45;max-width:1050px}
+.grid{display:grid;gap:36px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g12{grid-template-columns:1.1fr .9fr}.g21{grid-template-columns:1.25fr .75fr}
+.stat{border-top:1px solid var(--rule);padding-top:12px}
+.stat .n{font-family:var(--serif);font-weight:700;font-size:36px;color:var(--navy);line-height:1}
+.stat .n.green{color:var(--teal4)}
+.stat .h{font-weight:700;margin-top:6px;font-size:14.5px}
+.stat .d{color:var(--grey);font-size:13px;margin-top:2px}
+.row{display:grid;grid-template-columns:170px 1fr;gap:18px;border-top:1px solid var(--rule);padding:14px 0;align-items:start}
+.row:last-of-type{border-bottom:1px solid var(--rule)}
+.row .n{font-family:var(--serif);font-weight:700;font-size:27px;color:var(--navy);line-height:1.05}
+.row .h{font-weight:700;font-size:15px}
+.row .d{color:var(--grey);font-size:13.5px;margin-top:2px}
+.row .ref{font-size:11.5px;color:var(--bg2);margin-top:4px;font-weight:600;letter-spacing:.3px}
+.glance p{font-size:16px;margin:0 0 14px;color:#2b3339}
+.glance p b{color:var(--navy)}
+h3{font-family:var(--serif);font-size:19px;color:var(--navy);margin:0 0 8px}
+.chip{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 8px;border-radius:2px;background:var(--pale2);color:var(--navy)}
+.chip.g{background:#E3F3E6;color:#1E6B2B}.chip.a{background:#FBF0DA;color:#8A5A0A}.chip.r{background:#FBE4E1;color:#8E1B10}.chip.n{background:#EEE;color:#555}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:8px 10px;font-size:12px;letter-spacing:.3px;position:sticky;top:0}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr.hl td{background:var(--pale2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw td:first-child{white-space:nowrap}.tw{max-height:760px;overflow:auto;border:1px solid var(--rule)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.filters button{font-family:var(--sans);font-size:12.5px;border:1px solid var(--rule);background:#fff;padding:6px 12px;cursor:pointer;color:var(--navy);font-weight:600}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.callout{border-left:3px solid var(--green);background:var(--pale2);padding:12px 16px;font-size:13.5px;color:#26323a}
+.callout.warn{border-left-color:var(--amber);background:#FBF4E4}
+.callout b{color:var(--navy)}
+.note{font-size:12.5px;color:var(--grey)}
+details.talk{margin-top:18px;border:1px dashed var(--bg3);padding:10px 14px;background:#fafcfd}
+details.talk summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:13px}
+details.talk ul{margin:8px 0 0 18px;padding:0;font-size:13px;color:#2b3339}
+details.talk li{margin:4px 0}
+.defrow{display:grid;grid-template-columns:190px 1fr;gap:16px;border-top:1px solid var(--rule);padding:10px 0}
+.defrow .k{font-family:var(--serif);font-weight:700;color:var(--navy);font-size:16px}
+.defrow .v{font-size:13.5px;color:#2b3339}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar .lab{width:150px;flex:none;font-weight:600}
+.bar .trk{flex:1;background:var(--pale2);height:22px;position:relative}
+.bar .fill{height:100%;position:absolute;left:0;top:0}
+.bar .val{width:200px;flex:none;text-align:right;font-variant-numeric:tabular-nums;color:var(--grey);font-size:12.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--grey);margin:6px 0 10px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+.cover{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 58px)}
+.cover .big{font-family:var(--serif);font-size:120px;font-weight:700;line-height:.95;opacity:.14;position:absolute;right:64px;top:40px}
+.divtag{font-size:13px;color:#9CC3D6;margin-top:18px;max-width:640px}
+.prec{border-top:1px solid var(--rule);padding:10px 0}
+.prec .who{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--bg2)}
+.prec .what{font-weight:700;margin-top:2px}
+.prec .why{color:var(--grey);font-size:13px}
+.flow{display:flex;gap:0;align-items:stretch;margin:6px 0 14px}
+.flow div{flex:1;padding:12px 14px;background:var(--navy);color:#fff;font-size:13px;position:relative;margin-right:10px}
+.flow div:nth-child(2){background:var(--bg1)}.flow div:nth-child(3){background:var(--teal3)}.flow div:nth-child(4){background:var(--teal4)}
+.flow div b{display:block;font-family:var(--serif);font-size:16px;margin-bottom:2px}
+@media print{.top{display:none}}
+
+h1.title,h2.title{font-size:27px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--navy);margin:6px 0 14px}
+.tri>div{padding:12px 16px 6px 0}
+.tri .n{font-family:var(--serif);font-weight:700;font-size:24px;color:var(--bg3);line-height:1}
+.tri b{font-family:var(--serif);font-size:19px;color:var(--navy);display:block;margin-top:4px}
+.tri span{font-size:13px;color:var(--grey)}
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:6px}
+.q3>div{border-top:1px solid var(--rule);padding-top:10px}
+.q3 b{font-family:var(--serif);font-size:17px;color:var(--navy);display:block}
+.q3 span{font-size:13px;color:var(--grey)}
+ul.tight{margin:6px 0 0 18px;padding:0;font-size:13.5px;color:#2b3339}ul.tight li{margin:5px 0}
+.dark h2.title{color:#fff}.dark p{color:#E3EEF3;font-size:16px;max-width:900px}
+@media (max-width:1100px){.tri,.q3{grid-template-columns:1fr}}
+#ctype-bars .val{width:170px}
+#cat-bars .val{width:120px}#cat-bars .lab{width:130px}#reg td:nth-child(3){white-space:nowrap}.compact td{padding:3px 10px;font-size:12.5px}#ctype-bars .bar{margin:4px 0}#ctype-bars .trk{height:18px}.compact{font-size:12.5px}
+html{scroll-snap-type:y proximity;scroll-padding-top:58px;background:#E4EAEE}
+body{background:#E4EAEE}
+section.slide{width:1600px;height:900px;min-height:0;max-width:none;margin:0 auto;overflow:hidden;padding:40px 72px 30px;zoom:var(--z,1);scroll-snap-align:start;background:#fff;border-bottom:none}
+section.slide.dark{background:var(--navy)}
+section.slide.cover{min-height:0}
+h1.title,h2.title{max-width:1380px;font-size:30px;margin-bottom:18px}
+.dark h1.title{font-size:52px}
+.takeaway{max-width:1380px;margin-top:18px;font-size:20px}
+.source{max-width:1380px;margin-top:10px}
+.eyebrow{margin-bottom:8px}
+.tw{max-height:560px}
+.cover .big{font-size:150px;right:72px}
+.divtag{max-width:760px;font-size:15px}
+.dark p{max-width:1100px}
+@media print{section.slide{zoom:.6;height:900px}}
+:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .glance p{font-size:18px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) td{font-size:14.5px;padding:8px 12px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) th{font-size:13px}
+:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .callout{font-size:15.5px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .defrow .v{font-size:15.5px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .defrow .k{font-size:18px}
+:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .q3 span,:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .tri span{font-size:15px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .q3 b,:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .tri b{font-size:20px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) ul.tight{font-size:15.5px!important}
+:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .note{font-size:13.5px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .stat .d{font-size:14.5px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .row .d{font-size:15px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .row .h{font-size:16.5px}
+:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .takeaway{font-size:22px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) h3{font-size:21px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .bar{font-size:14px}:is(#s1,#s2,#s6,#s7,#s8,#s9a,#s9,#s10,#s12) .stat .h{font-size:16px}
+.source{font-size:12px}
+#s2 .glance p{font-size:16.5px;margin-bottom:9px}#s2 .takeaway{margin-top:12px}
+.cover .sub{font-family:var(--serif);font-size:30px;line-height:1.3;color:#CFE3EC;margin:8px 0 0;max-width:none;white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="org">NCGCL<small>6th BCGC · Nov 2026</small></div><nav id="nav">
+    <a href="#s0"><span>·</span>Cover</a>
+    <a href="#s1"><span>1</span>At a Glance</a>
+    <a href="#s2"><span>5</span>Market context</a>
+    <a href="#s3"><span>6</span>Limits</a>
+    <a href="#s4"><span>6</span>Execution</a>
+    <a href="#s5"><span>7</span>Pipeline</a>
+    <a href="#s6"><span>7</span>Channels</a>
+    <a href="#s7"><span>11</span>Bayer</a>
+    <a href="#s8"><span>12</span>Equity</a>
+    <a href="#s9a"><span>→</span>Priorities</a>
+    <a href="#s10"><span>5th</span>Follow-through</a>
+    <a href="#s11"><span>·</span>Close</a>
+  </nav><div class="asof">Register 14 Nov 2026<br>Draft · Confidential</div></header>
+
+<main>
+<section class="slide dark cover" id="s0">
+  <div class="big">6</div>
+  <h1 class="title">Board Credit Guarantee Committee - Sixth Meeting</h1>
+  <p class="sub">Guarantee dashboard: from approved capacity to issuance, and a differentiated guarantee business</p>
+</section>
+
+<section class="slide" id="s1">
+  <div class="eyebrow">At a Glance</div>
+  <h2 class="title">NCGCL has sanctioned PKR 11.6bn of guarantee limits and issued PKR 850mn; the priority is disciplined activation of the approved portfolio</h2>
+  <div class="grid g12">
+    <div class="glance">
+      <p><b>Position.</b> As of 14 November 2026, sanctioned limits total PKR 11,657.5mn. Guarantees of PKR 850mn (7.3%) have been issued, under two on-lending relationships. PKR 8,420mn (72%) awaits execution of the Master Agreement for Guarantee Arrangements (MAGFA) with four participating institutions, and 81% of the sanctioned limits was approved in July 2026.</p>
+      <p><b>Direction.</b> Management is pursuing a differentiated model: complementary risk sharing with public schemes, institutional guarantees, and transaction-backed products in trade credit and capital markets. Items 11 and 12 are presented to apprise the Committee. Product development remains subject to risk assessment, pricing, permissibility and the approval framework.</p>
+      <div class="q3">
+        <div><b>Execution</b><span>Where does each approved line stand, and what is the next step?</span></div>
+        <div><b>Strategy</b><span>Where can NCGCL create measurable additionality beside public schemes?</span></div>
+        <div><b>Governance</b><span>How do new products and capital deployment stay within risk appetite and delegated authority?</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="row"><div class="n">PKR 11.6bn</div><div><div class="h">Sanctioned limits</div><div class="d">PKR 6.74bn product-led; PKR 4.92bn on-lending</div><div class="ref">Item 6 · p.4</div></div></div>
+      <div class="row"><div class="n">7.3%</div><div><div class="h">Issued to date</div><div class="d">PKR 850mn: HBL FI 350mn, PMIC 500mn; 42.5% of those two limits</div><div class="ref">Item 6 · p.4–5</div></div></div>
+      <div class="row"><div class="n">PKR 8.4bn</div><div><div class="h">Awaiting MAGFA execution</div><div class="d">BAFL, JSBL, HBL MFB, Bank of Punjab: each at a different step</div><div class="ref">Item 6 · p.5</div></div></div>
+      <div class="row"><div class="n">17</div><div><div class="h">Opportunities in the register</div><div class="d">PKR 17.6bn gross; 11.6bn sanctioned, 6.0bn earlier-stage or on hold</div><div class="ref">Item 7 · p.6–7</div></div></div>
+    </div>
+  </div>
+  <div class="takeaway">For information: execution status and pipeline (Items 5 to 7). For apprising: Bayer and the equity guarantee structure (Items 11 and 12). No recommendations are sought.</div>
+  <div class="source">Source: NCGCL deal register and Guarantee Origination &amp; Tracker status notes, 14 Nov 2026; Source Content document (team edits); management narrative. Limits are sanctioned amounts, not exposure.</div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="eyebrow">Agenda Item 5 · Market context and strategic positioning · For information</div>
+  <h2 class="title">NCGCL is positioning its guarantee capacity towards financing gaps that remain beyond the coverage of existing public schemes</h2>
+  <div class="grid g12">
+    <div>
+      <div class="glance">
+        <p>Public credit-support schemes have strengthened the availability of first-loss protection, subsidised financing and other risk mitigation in selected priority segments.</p>
+        <p>NCGCL's emphasis is on <b>complementing</b> existing arrangements: additional risk-sharing capacity, larger tickets, institutional credit enhancement and structures that address identifiable constraints in lender appetite.</p>
+        <p>Where public first-loss cover already satisfies a lender in conventional small-enterprise lending, additional cover has limited value. The test is whether a guarantee changes the lending decision: larger or longer facilities, new borrower segments, or structures that are otherwise hard to execute. Management is gathering partner-level evidence and assessing collaboration with scheme owners alongside independent products.</p>
+      </div>
+      <h3 style="margin-top:18px">Strategic positioning framework</h3>
+      <div class="tri">
+        <div><div class="n">01</div><b>Complement</b><span>Selective public-scheme collaboration</span></div>
+        <div><div class="n">02</div><b>Build</b><span>Independent guarantee markets</span></div>
+        <div><div class="n">03</div><b>Sustain</b><span>Risk pricing and capital efficiency</span></div>
+      </div>
+    </div>
+    <div>
+      <h3>Opportunities under evaluation with scheme owners</h3>
+      <table>
+        <thead><tr><th>Scheme</th><th>Area under evaluation</th></tr></thead>
+        <tbody>
+        <tr><td>SME Risk Coverage</td><td>Small-enterprise ticket threshold (PKR 25mn to 50mn), medium-enterprise tickets, DFI and digital-bank participation</td></tr>
+        <tr><td>Small-farmer Risk Coverage</td><td>Joint layering to raise portfolio coverage (10% to 20%)</td></tr>
+        <tr><td>PMYB&amp;ALS</td><td>Collateral-shortfall support for Tier-3 borrowers</td></tr>
+        <tr><td>SAAF</td><td>Additional coverage above existing bands</td></tr>
+        <tr><td>E-bikes and rickshaws</td><td>Portfolio-level joint layering; OEM on-lending</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:8px">These are proposals for engagement with scheme owners, not agreed changes to eligibility or limits, and not existing NCGCL entitlements. Regulatory capital recognition of guarantee protection is not assumed.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">Peer experience: three lessons (Kosovo and Kenya, World Bank-convened call)</h3>
+  <div class="q3">
+    <div><b>Uptake needs more than coverage</b><span>Lender economics, operational requirements and the underlying financing constraint matter as much as the coverage percentage.</span></div>
+    <div><b>Calibrate by segment</b><span>Pricing and risk sharing should reflect programme and borrower segment, not a uniform tariff.</span></div>
+    <div><b>Sustainability is earned</b><span>Capital efficiency, claims credibility and measurable additionality underpin long-term institutional sustainability.</span></div>
+  </div>
+  <div class="takeaway">Success is measured by incremental lending attributable to the NCGCL layer, not by loans registered under existing schemes.</div>
+  <div class="source">Source: NCGCL Strategy Paper draft v1.3 (Nov 2026), adapted from its three strategic pillars; World Bank-convened peer discussion, 5 Nov 2026 (informal; specific peer figures are held in supporting notes pending verification).</div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="eyebrow">Agenda Item 6 · Portfolio under deployment · For information</div>
+  <h2 class="title">PKR 11.66bn of limits was approved at the 8th (Dec 2025) and 11th (Jul 2026) BoD; PKR 850mn has been issued, under two on-lending relationships</h2>
+  <div class="grid g3" style="margin-bottom:22px">
+    <div class="stat"><div class="n">PKR 11,657.5mn</div><div class="h">Sanctioned limits</div><div class="d">On-lending 4,920mn; product-led 6,737.5mn</div></div>
+    <div class="stat"><div class="n green">PKR 850mn</div><div class="h">Issued: 6 guarantees</div><div class="d">HBL FI 4 (350mn); PMIC 2 (500mn); 7.3% of sanctioned</div></div>
+    <div class="stat"><div class="n">PKR 8,420mn</div><div class="h">Awaiting MAGFA execution</div><div class="d">72% of sanctioned; BAFL, JSBL, HBL MFB, Bank of Punjab</div></div>
+  </div>
+  <div class="grid g12">
+    <div>
+      <h3>Status of sanctioned limits (PKR mn)</h3>
+      <div id="conv-bars"></div>
+      <div class="note" style="margin-top:6px">850 + 1,350 + 8,420 + 1,037.5 = PKR 11,657.5mn. Under deployment = relationship formalised, limit not yet drawn.</div>
+    </div>
+    <div>
+      <h3>Limits by approval session (PKR mn)</h3>
+      <div id="sess-bars"></div>
+      <h3 style="margin-top:14px">On-lending utilisation: issued versus limit</h3>
+      <div class="legend"><span><i style="background:var(--navy)"></i>Issued</span><span><i style="background:var(--pale1)"></i>Undrawn limit</span></div>
+      <div id="ol-bars"></div>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:16px">The two earliest relationships have had the longest period to complete implementation and are issuing: on-lending utilisation is 42.5% (PKR 850mn of 2,000mn). The facilities approved in July 2026 are 121 days old at 14 November. Two lines, PKR 1,037.5mn (9%), are shown as lapsed: the participating institution no longer requires the Bank of Punjab housing facility (PKR 1,000mn) following approval of an equity injection, and the HBL Zarai line (PKR 37.5mn, agri inputs and services) has lapsed.</div>
+  <div class="takeaway">Approvals, legally committed exposure and guarantees issued are reported separately; utilisation is read facility by facility.</div>
+  <div class="source">Source: Source Content document, Item 6 (team edits), 14 Nov 2026; Guarantee issuance records (issued: HBL FI Agahe 60mn, SAFCO 40mn, RCDP 200mn, Damen 50mn; PMIC Kashf 250mn, RCDP 250mn). Sessions: 8th BoD Dec 2025, 11th BoD Jul 2026; HBL FI is recorded as Jun 2026 in the source table.</div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="eyebrow">Agenda Item 6 · Documentation status and next steps by line · For information</div>
+  <h2 class="title">Each sanctioned line is at a distinct step after approval: PKR 8.4bn awaits MAGFA execution and PKR 0.2bn awaits partner system readiness</h2>
+  <table class="compact">
+    <thead><tr><th>PFI</th><th class="num">Limit</th><th>Current position (as documented)</th><th>Roadblock category</th><th>Action sits with</th><th>Target on file</th></tr></thead>
+    <tbody>
+    <tr><td><b>Bank Alfalah</b></td><td class="num">4,000</td><td>Comments on clean MAGFA go to the Central Credit Committee; the PFI Risk Committee has yet to approve NCGCL as a sanctioned guarantee partner. Management is clarifying the bank's product requirements and allocation across segments.</td><td>Partner credit-committee cycle</td><td>Joint</td><td>Dec 2026</td></tr>
+    <tr><td><b>JS Bank</b></td><td class="num">2,000</td><td>MAGFA execution pending alignment on claim-settlement provisions: definition and timing of claims, conditions of invocation and recovery documentation. Meeting with the Credit Risk Head to close.</td><td>Contract terms: claim provisions</td><td>Joint</td><td>Dec 2026</td></tr>
+    <tr><td><b>Bank of Punjab</b><br><span class="note">MFI on-lending</span></td><td class="num">920</td><td>Shortened MAGFA with the FI team; documentation under review at the PFI's Legal.</td><td>Documentation</td><td>Joint</td><td>First week Dec 2026</td></tr>
+    <tr><td><b>HBL MFB</b></td><td class="num">1,500</td><td>MAGFA approved; financial covenants added (Sep); clean and marked-up drafts shared 26–27 Oct; the PFI is seeking re-negotiation of pricing.</td><td>MAGFA and pricing negotiation</td><td>Joint</td><td>End Nov 2026</td></tr>
+    <tr><td><b>BIPL</b></td><td class="num">200</td><td>MAGFA executed (Jun–Jul); system demo 20 Aug; portal access 10 Sep; connectivity issue raised 14 Sep; first data received 13 Nov. Limited PFI interest under the Zarkhez e Scheme is reported.</td><td>Partner system readiness; scheme uptake</td><td>Partner, with NCGCL support</td><td>None on file</td></tr>
+    <tr class="hl"><td><b>HBL FI and PMIC</b></td><td class="num">2,000</td><td>PKR 850mn issued (6 guarantees). PMIC's next drawdown, expected in Oct, is now expected with the Damen disbursement in Nov.</td><td>End-borrower disbursement calendar</td><td>Partner</td><td>Nov 2026</td></tr>
+    <tr><td><b>Lapsed lines</b></td><td class="num">1,037.5</td><td>Bank of Punjab Housing (ACAG), PKR 1,000mn: the PFI no longer requires the facility following approval of an equity injection. HBL Zarai (agri inputs and services), PKR 37.5mn: lapsed.</td><td>Lapsed</td><td>n/a</td><td>n/a</td></tr>
+    </tbody>
+  </table>
+    <div class="grid g12" style="margin-top:10px;gap:28px">
+    <div>
+      <h3>Sanctioned capacity by roadblock category, excluding issued (PKR mn)</h3>
+      <div id="ctype-bars"></div>
+    </div>
+    <div class="callout">Underlying lending activity at a participating institution is not by itself evidence of imminent second-loss issuance: issuance follows executed documentation and the institution's decision to use the NCGCL layer. <b>Peer context:</b> peer funds report a long step between approval and first issuance when onboarding partner banks (informal World Bank-convened call, 5 Nov 2026).</div>
+  </div>
+  <div class="takeaway" style="margin-top:12px">Reporting by milestone, owner and next step gives the Committee a clearer oversight basis than a single status label.</div>
+  <div class="source">Source: Source Content document, Item 6 (team edits); Guarantee Origination &amp; Tracker status notes; correspondence with BIPL (Jun–Nov 2026) and HBL MFB (Sep–Oct 2026). Roadblock categories are management's classification.</div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="eyebrow">Agenda Item 7 · Pipeline and business development · For information</div>
+  <h2 class="title">NCGCL is diversifying origination across institutional, transaction-backed and capital-market guarantees, prioritising executable structures</h2>
+  <div class="grid" style="grid-template-columns:440px 1fr;gap:36px;align-items:start">
+    <div>
+      <h3>Register by portfolio category (PKR mn)</h3>
+      <div id="cat-bars"></div>
+      <div class="note" style="margin:4px 0 14px">PKR 17.62bn gross register value, not an incremental pipeline: PKR 11.6bn is already sanctioned.</div>
+      <div class="stat"><div class="n" id="k-total">–</div><div class="h">opportunities in the register</div><div class="d" id="k-sized">–</div></div>
+      <div class="stat" style="margin-top:12px"><div class="n green">PKR 11.6bn</div><div class="h">already sanctioned</div><div class="d">Includes the lapsed PKR 1,000mn Bank of Punjab housing line; prospective business sits in the lower categories</div></div>
+    </div>
+    <div>
+      <div class="filters" id="filters" style="margin:0 0 10px"></div>
+      <div class="tw" style="max-height:520px"><table id="reg"><thead><tr><th>ID</th><th>Institution</th><th>Product type</th><th class="num">Amount (PKR mn)</th><th>Stage</th><th>Latest position</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="takeaway">The register is gross nominal value, not a forecast of new guarantees or revenue.</div>
+  <div class="source">Source: Deal register, 14 Nov 2026; latest-position text from Guarantee Origination &amp; Tracker status notes and the Source Content document. "–" = not yet sized. Portfolio categories are management's classification. Askari Bank's PKR 1.0bn is a partner limit, shown separately until its authority and commitment are reconciled. * Bank of Punjab: asterisk definition to be confirmed.</div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="eyebrow">Agenda Item 7 · Origination channels</div>
+  <h2 class="title">Four origination channels broaden the addressable market and reduce reliance on any single guarantee structure</h2>
+  <div class="grid g2" style="gap:44px 56px">
+    <div class="defrow" style="grid-template-columns:1fr;gap:4px"><div class="k">Institutional guarantees</div><div class="v">Access to downstream MSME borrowers through established lending intermediaries, with defined covenants and reporting. Register: five approved FI lines, two on-lending lines, and proposals under appraisal with Meezan Bank and UBL.</div></div>
+    <div class="defrow" style="grid-template-columns:1fr;gap:4px"><div class="k">Supply-chain guarantees</div><div class="v">Risk sharing against verifiable commercial transactions and receivables, not unsupported borrower projections. Register: Bayer trade-credit programme (Item 11).</div></div>
+    <div class="defrow" style="grid-template-columns:1fr;gap:4px"><div class="k">Capital-market guarantees</div><div class="v">Potential credit enhancement for eligible instruments and institutional funding channels, subject to structure and regulatory permissions. Register: PMN Gender Bond for MFBs and MFIs (PKR 400mn).</div></div>
+    <div class="defrow" style="grid-template-columns:1fr;gap:4px"><div class="k">Agriculture and value chains</div><div class="v">Financing based on seasonal cash flows, anchor relationships, receivables and productive assets. Register: KRN women's dairy and cattle (10% pari passu cover up to PKR 40mn against PKR 400mn lending); UBL agri services company.</div></div>
+  </div>
+  <div class="callout" style="margin-top:24px"><b>Partner limit, shown separately.</b> Askari Bank's PKR 1.0bn is approved as a guarantee-issuing partner limit, with guarantee and investment banking advisory and a 3-wheeler EV programme under discussion. It is not counted in approved guarantee exposure until the precise authority and commitment are reconciled.</div>
+  <div class="takeaway">Not every identified market is immediately executable; each is prioritised by additionality, counterparty readiness, risk-adjusted economics and capital requirement.</div>
+  <div class="source">Source: Deal register, 14 Nov 2026; Guarantee Origination &amp; Tracker (Product Updates), 13 Nov 2026; NCGCL Strategy Paper draft v1.3. Amounts are indicative limits or requests, not exposure.</div>
+</section>
+
+<section class="slide" id="s7">
+  <div class="eyebrow">Agenda Item 11 · Trade-credit guarantee for Bayer · Indicative structure under evaluation</div>
+  <h2 class="title">A proposed trade-credit guarantee seeks to unlock incremental seasonal dealer financing through a controlled, transaction-linked risk-sharing structure</h2>
+  <div class="grid g2">
+    <div>
+      <div class="glance">
+        <p>Management is evaluating a seasonal trade-credit guarantee with Bayer to support incremental supplier credit to eligible dealers when working-capital demand peaks. The structure addresses the mismatch between dealer inventory cycles, sales conversion and collections, which can cap additional supplier credit despite established relationships.</p>
+        <p>Bayer would keep origination, funding, collections and its existing receivables. NCGCL's guarantee would apply only to eligible <b>incremental</b> credit, within account-level limits, staged utilisation, collection controls and a portfolio ceiling. It is intended to support incremental MSME activity, not to protect existing receivables.</p>
+      </div>
+      <h3 style="margin-top:14px">Safeguards central to the case</h3>
+      <ul class="tight"><li>Dealer cash contribution at each dispatch and staged release of credit</li><li>Collection reconciliation so recoveries cannot settle uncovered legacy debt first</li><li>Legacy receivables excluded; per-account payout cap</li></ul>
+      <p style="margin:10px 0 0;font-size:13.5px"><b>Beneficiaries and additionality.</b> Bayer is the legal beneficiary; the intended development beneficiaries are the MSME dealers, and Bayer&rsquo;s extra sales are not counted as development benefit. Two tests: did the guarantee make Bayer extend credit it would otherwise have refused, and did dealer turnover and activity rise beyond what would otherwise occur? Good repayment and zero claims do not prove additionality.</p>
+    </div>
+    <div>
+      <h3>Proposed commercial parameters (indicative)</h3>
+      <table>
+        <thead><tr><th>Parameter</th><th>Indicative structure</th></tr></thead>
+        <tbody>
+        <tr><td>Programme size</td><td>PKR 1,000mn</td></tr>
+        <tr><td>Portfolio cover</td><td>Lower of PKR 500mn or 50% of programme size</td></tr>
+        <tr><td>Per-account cap</td><td>PKR 5mn payout; full use implies at least 100 accounts</td></tr>
+        <tr><td>Upfront guarantee fee</td><td>0.50% flat on portfolio cover</td></tr>
+        <tr><td>Recurring guarantee fee</td><td>3.50% p.a. on outstanding covered trade credit, quarterly</td></tr>
+        <tr><td>Provisioning fee</td><td>0.50% p.a. of programme size, quarterly (PKR 5.0mn p.a.)</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:8px">Terms as communicated to Bayer on 12 Nov 2026; not approved commercial commitments. Pilot population (August 2026): 1,308 customer accounts with PKR 2,902.0mn of receivables; 494 candidate accounts with about PKR 1bn of additional turnover capacity. Indicative, not an approved pool or forecast utilisation.</p>
+      <div class="callout warn"><b>Status.</b> Indicative product structure under management evaluation. Any formal recommendation is subject to satisfactory due diligence, policy alignment, legal and regulatory confirmation, and approval by the competent authority.</div>
+    </div>
+  </div>
+  <div class="takeaway">Exposure is bounded at PKR 500mn and PKR 5mn per account; scale-up would depend on measured dealer outcomes.</div>
+  <div class="source">Source: NCGCL email to Bayer Pakistan, 12 Nov 2026; Bayer email, 3 Nov 2026; NCGCL Programme Concept and Development Rationale (Part I); Bayer August 2026 closing snapshot. Onboarding criteria apply and are not reproduced here.</div>
+</section>
+
+<section class="slide" id="s8">
+  <div class="eyebrow">Agenda Item 12 · Equity guarantee framework · Research stage</div>
+  <h2 class="title">NCGCL is evaluating a capped equity guarantee framework to support development-oriented funds, subject to permissibility and risk-adjusted pricing</h2>
+  <div class="grid g12">
+    <div>
+      <div class="glance">
+        <p>Management has done preliminary structuring and pricing work on an equity guarantee that would give eligible investment funds defined downside protection. Unlike a conventional credit guarantee, it would protect against a specified investment-value shortfall, with claims determined at fund termination and subject to an aggregate payout cap.</p>
+        <p>The structure is being evaluated for its potential to mobilise investment into development-oriented enterprises while limiting NCGCL's exposure through a deductible, capped loss participation and a defined settlement mechanism. It remains at research stage: progression requires regulatory permissibility, accounting and capital treatment, risk limits, commercial pricing and the relevant approvals.</p>
+      </div>
+      <div class="defrow"><div class="k">Cover (illustrative)</div><div class="v">20% of cumulative invested capital above a 5% deductible; paid once, at fund termination; the fund pays the fee.</div></div>
+      <div class="defrow"><div class="k">Precedent</div><div class="v">ADB's August 2025 guarantee supporting Balochistan's Reko Diq equity contribution shows guarantees used in equity-related financing. It is not a directly comparable private equity fund precedent.</div></div>
+    </div>
+    <div>
+      <h3>Illustrative research scenario (not an approved transaction)</h3>
+      <div class="grid g2" style="gap:16px;margin-bottom:10px">
+        <div class="stat"><div class="n">PKR 15bn</div><div class="h">Fund commitments</div></div>
+        <div class="stat"><div class="n">PKR 12bn</div><div class="h">Illustrative investment</div></div>
+        <div class="stat"><div class="n">PKR 2.4bn</div><div class="h">Maximum guarantee cap</div></div>
+        <div class="stat"><div class="n">1.45%</div><div class="h">Technical annual cost</div><div class="d">of invested capital</div></div>
+      </div>
+      <h3>Technical pricing composition (% p.a.)</h3>
+      <div id="eq-bars"></div>
+    </div>
+  </div>
+  <details class="talk"><summary>Technical appendix: modelled risk and sponsor proposals</summary><ul>
+    <li>Probability of any claim 31.4% (26.7% if LPs pay the fee directly); expected terminal claim PKR 652mn (PV PKR 183mn); 23% of simulated paths exhaust the cap.</li>
+    <li>Structure in the pricing guide: 0.50% upfront on drawdown plus 1.35% p.a. annual fee.</li>
+    <li>Sponsor proposals on file sit 1.2 to 2.5 points p.a. below technical cost on their own terms; NCGCL's 2 Sep indication is 42 bps short at 40% cover and earns a margin at 20% cover.</li>
+    <li>The pricing guide shows two covered-amount references (6.77% and 7.25%) that are not reconciled; neither is used here.</li></ul></details>
+  <div class="takeaway">The 1.45% is a technical estimate, not an approved tariff; Guarantee Policy cover (Item 2) is a precondition.</div>
+  <div class="source">Source: NCGCL Equity Guarantee Pricing Guide v9.0 research build, 17 Oct 2026 (20,000 Monte Carlo paths; run-to-run noise about ±2 bps); ADB press release, 22 Aug 2025. Annual cost as a percentage of invested capital.</div>
+</section>
+
+<section class="slide" id="s9a">
+  <div class="eyebrow">Management priorities and risk governance</div>
+  <h2 class="title">Progress will be measured by guarantees issued and incremental financing; material changes to approved terms go to the competent authority</h2>
+  <div class="q3" style="gap:34px">
+    <div><b>Portfolio visibility</b><span>Where several participating institutions finance the same intermediary or borrower group, nominal diversification may not give equal diversification of credit risk. Management is strengthening visibility over ultimate beneficiaries, concentration across institutions and common counterparties as the on-lending business expands.</span></div>
+    <div><b>Product-specific assessment</b><span>First-loss, pari passu, second-loss, trade-credit and potentially investment-value guarantees differ in attachment point, maximum payout and capital use, so each is priced and assessed on its own. The Guarantee Policy, Operations Manual and Risk Rating Framework (Items 2 to 4) provide the common foundation.</span></div>
+    <div><b>Transaction quality at approval</b><span>Proposals should be supported by developed commercial arrangements, credible counterparty demand, clear risk allocation and a path to execution, to reduce later restructuring or unused limits. Material changes to approved terms, structures or limits are escalated under delegated authority.</span></div>
+  </div>
+  <h3 style="margin-top:24px">Near-term priorities</h3>
+  <ul class="tight" style="font-size:14.5px">
+    <li>Conclude outstanding contractual matters and obtain clarity on each counterparty's commercial requirements.</li>
+    <li>Complete operational onboarding and agree credible commencement and utilisation plans for each line.</li>
+    <li>Where a participating institution's requirements have materially evolved since approval, assess whether the structure remains appropriate or whether modification, reallocation or reconsideration is warranted.</li>
+    <li>Progress business development selectively: clear financing demand, executable structures and sustainable risk-adjusted economics.</li>
+  </ul>
+  <div class="takeaway">Success is measured by guarantees issued, incremental financing facilitated, performance within expected risk parameters and development outcomes.</div>
+  <div class="source">Source: Management's Strategic and Operational Update to the Board Credit Guarantee Committee, draft for management review, 14 Nov 2026 (sections 5, 10 and 11).</div>
+</section>
+
+<section class="slide" id="s10">
+  <div class="eyebrow">Governance · Fifth BCGC follow-through</div>
+  <h2 class="title">Previous Committee directions will be traced individually to the approved minutes, with evidence and status for each</h2>
+  <table>
+    <thead><tr><th>Previous direction</th><th>Management response</th><th>Evidence</th><th>Status</th></tr></thead>
+    <tbody>
+    <tr><td>Transaction documentation and execution</td><td>Updated MAGFA and counterparty progress</td><td>Executed agreements; correspondence</td><td><span class="chip a">To reconcile</span></td></tr>
+    <tr><td>Portfolio utilisation reporting</td><td>Approved-to-issued reporting by facility</td><td>Guarantee issuance register</td><td><span class="chip a">To reconcile</span></td></tr>
+    <tr><td>Pipeline progression</td><td>Updated opportunity and stage register</td><td>CRM and transaction papers</td><td><span class="chip a">To reconcile</span></td></tr>
+    <tr><td>Any further directions</td><td>Extract from approved minutes</td><td>Minutes; resolution references</td><td><span class="chip n">Pending verification</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn" style="margin-top:16px">Exact action wording must come from the approved fifth BCGC minutes. The fifth Board Pack and agenda references available do not establish that every item above was formally directed by the Committee.</div>
+  <div class="takeaway">Directions are reported against the minutes, not reconstructed from current management activity.</div>
+  <div class="source">Source: Draft Notice and Agenda (v3) identifying the matters considered at the fifth BCGC (BAFL, HBL MFB, Bank of Punjab, portfolio and pipeline); approved minutes and action tracker to be added.</div>
+</section>
+
+<section class="slide dark" id="s11">
+  <div class="eyebrow">Management's closing message</div>
+  <h2 class="title" style="font-size:34px">Execute the approved portfolio, then grow a differentiated platform</h2>
+  <p>NCGCL has established a substantive base of approved guarantee capacity and has commenced issuance through its institutional on-lending arrangements. The next phase is the disciplined activation of that capacity, continued refinement of the market proposition, and selective expansion where credit enhancement can deliver demonstrable additionality.</p>
+  <p>The medium-term aim is a differentiated guarantee platform that complements public credit-support programmes and addresses identifiable gaps in Pakistan's financial system, progressed within the approved policy framework and with attention to counterparty risk, capital allocation and regulatory requirements.</p>
+</section>
+
+</main>
+
+<script>
+const REG=[
+["GUA-2025-001","PMIC","Credit Guarantee – FI",1000,"Guarantees Issued","OL","PKR 500mn issued (Kashf 250mn, RCDP 250mn); next Damen disbursement expected Nov 2026"],
+["GUA-2025-005","HBL FI","Credit Guarantee – FI",1000,"Guarantees Issued","OL","PKR 350mn issued (AGAHE, SAFCO, RCDP, DAMEN)"],
+["GUA-2025-004","Bank Alfalah (BAFL)","Credit Guarantee – FI",4000,"Board Approved","FI","Comments on clean MAGFA going to BAFL Central Credit Committee; closure targeted mid-November"],
+["GUA-2025-006","JS Bank (JSBL)","Credit Guarantee – FI",2000,"Board Approved · MAGFA Signing","FI","MAGFA execution pending alignment on claim-settlement provisions; meeting with Credit Risk Head"],
+["GUA-2026-031","Bank of Punjab*","Credit Guarantee – FI",1920,"Board Approved","FI","PKR 920mn MFI on-lending: shortened MAGFA, documentation under PFI Legal review, target first week of December. PKR 1,000mn housing line (ACAG): lapsed, no longer required by the PFI"],
+["GUA-2025-002","HBL MFB","Credit Guarantee – FI",1500,"Board Approved (Reduced)","FI","MAGFA approved; drafts shared 26–27 Oct; PFI seeking pricing re-negotiation; target end Nov"],
+["GUA-2025-003","BIPL","Credit Guarantee – FI",200,"Board Approved (Prior)","FI","MAGFA executed; system access provided; first data received 13 Nov; limited PFI interest under the Zarkhez e Scheme reported"],
+["GUA-2026-026","Askari Bank","Guarantee & IB Advisory",1000,"Partner Limit Approved","ALT","Approved as guarantee-issuing partner; 3-wheeler EV programme with Sindh Government discussed"],
+["GUA-2025-007","Meezan Bank (MEBL)","Credit Guarantee – FI",1000,"Joint Proposal Stage","FI","Joint proposal stage; partner requirement under review"],
+["GUA-2025-008","United Bank Limited (UBL)","Credit Guarantee – FI",500,"Due Diligence","FI","Agri services company formed; HBL Zarai pilot learnings to be pitched"],
+["GUA-2025-012","Pak Oman (Guarantee Partner)","Credit Guarantee – Portfolio",1000,"On Hold","FI","Awaiting revised offer against NCGCL counter"],
+["GUA-2026-024","PFSL (Parwaaz)","TBD",500,"Due Diligence","EXP","No guarantee requirement until 1Q 2027; open to 2027 structures"],
+["GUA-2026-038","Fresh Basket","TBD",100,"Due Diligence","EXP","Concept note and due diligence done; funding FI being finalised"],
+["AS-2026-001","KRN Women's Dairy & Cattle Finance","Guarantee Agency / Service",null,"Proposal Received","ALT","KRN 10% pari passu cover up to PKR 40mn against PKR 400mn lending (Bank of Khyber); NCGCL as agent"],
+["PC-2026-006","LUMS/MAF","Guarantee Agency / Service",1000,"In process","ALT","Layered credit guarantee facility concept (June 2026)"],
+["PC-2026-001","Bayer","Trade Credit Guarantee",500,"In process","ALT","Blanket cover of PKR 500mn requested; pricing shared; written agreement on structure awaited (Item 11)"],
+["PC-2026-002","PMN Gender Bond","Capital Market Guarantee",400,"In process","ALT","Guarantee-backed bond for MFBs and MFIs; indicative FI list to be shared with PMN"]
+];
+const TRACK={FI:"FI portfolio",OL:"On-lending",ALT:"Alternative avenue",EXP:"Early / product TBD"};
+const CATS=["Approved and operational","Approved, pending execution","Under appraisal or negotiation","Exploratory / on hold","Partner limit (shown separately)"];
+const CATMAP={"GUA-2025-001":0,"GUA-2025-005":0,"GUA-2025-004":1,"GUA-2025-006":1,"GUA-2026-031":1,"GUA-2025-002":1,"GUA-2025-003":1,"GUA-2025-007":2,"GUA-2025-008":2,"GUA-2026-038":2,"PC-2026-001":2,"PC-2026-002":2,"AS-2026-001":2,"GUA-2025-012":3,"GUA-2026-024":3,"PC-2026-006":3,"GUA-2026-026":4};
+const fmt=n=>n==null?"–":n.toLocaleString("en-US");
+const sum=a=>a.reduce((s,x)=>s+(x||0),0);
+function bars(el,items,max){
+  const host=document.getElementById(el);
+  host.innerHTML=items.map(i=>{
+    const w=v=>Math.max(0,v/max*100).toFixed(2)+"%";
+    let fills="";
+    if(i.base!=null) fills+=`<div class="fill" style="width:${w(i.base)};background:var(--pale1)"></div>`;
+    if(i.issued!=null) fills+=`<div class="fill" style="width:${w(i.issued)};background:${i.issuedColor||'var(--navy)'}"></div>`;
+    if(i.single!=null) fills+=`<div class="fill" style="width:${w(i.single)};background:${i.color||'var(--navy)'}"></div>`;
+    return `<div class="bar"><div class="lab">${i.label}</div><div class="trk">${fills}</div><div class="val">${i.text}</div></div>`;
+  }).join("");
+}
+
+const total=REG.length, sized=REG.filter(r=>r[3]).length, pkr=sum(REG.map(r=>r[3]));
+document.getElementById("k-total").textContent=total;
+document.getElementById("k-sized").textContent="PKR "+(pkr/1000).toFixed(1)+"bn across "+sized+" sized entries";
+
+bars("conv-bars",[
+ {label:"Issued",single:850,color:"var(--teal4)",text:"850 · HBL FI, PMIC"},
+ {label:"Under deployment",single:1350,color:"var(--pale1)",text:"1,350 · HBL FI 650; PMIC 500; BIPL 200"},
+ {label:"Pending MAGFA execution",single:8420,color:"var(--navy)",text:"8,420 · BAFL 4,000; JSBL 2,000; HBL MFB 1,500; BoP 920"},
+ {label:"Lapsed",single:1037.5,color:"var(--neutral)",text:"1,037.5 · BoP Housing 1,000; HBL Zarai 37.5"}
+],8420);
+bars("sess-bars",[
+ {label:"Dec 2025 (8th BoD)",single:1200,color:"var(--bg3)",text:"1,200 · PMIC, BIPL"},
+ {label:"Jun 2026",single:1000,color:"var(--bg2)",text:"1,000 · HBL FI"},
+ {label:"Jul 2026 (11th BoD)",single:9457.5,color:"var(--navy)",text:"9,457.5 · 81% of 11,657.5"}
+],9457.5);
+bars("ol-bars",[
+ {label:"HBL FI",base:1000,issued:350,text:"350 of 1,000 · 35%"},
+ {label:"PMIC",base:1000,issued:500,text:"500 of 1,000 · 50%"}
+],1000);
+bars("ctype-bars",[
+ {label:"Partner credit approval",single:4000,color:"var(--navy)",text:"4,000 · BAFL"},
+ {label:"MAGFA terms and documentation",single:4420,color:"var(--bg1)",text:"4,420 · JSBL, HBL MFB, BoP"},
+ {label:"Drawdown timing",single:1150,color:"var(--bg3)",text:"1,150 · HBL FI, PMIC headroom"},
+ {label:"Partner system readiness",single:200,color:"var(--bg4)",text:"200 · BIPL"},
+ {label:"Lapsed",single:1037.5,color:"var(--neutral)",text:"1,037.5 · BoP Housing; HBL Zarai"}
+],4420);
+const cv=CATS.map((c,i)=>({c,v:sum(REG.filter(r=>CATMAP[r[0]]===i).map(r=>r[3])),n:REG.filter(r=>CATMAP[r[0]]===i).length}));
+const CCOL=["var(--teal4)","var(--navy)","var(--bg2)","var(--bg4)","var(--neutral)"];
+bars("cat-bars",cv.map((x,i)=>({label:x.c,single:x.v,color:CCOL[i],text:fmt(x.v)+" · "+x.n+(x.n==1?" entry":" entries")})),Math.max(...cv.map(x=>x.v)));
+bars("eq-bars",[
+ {label:"Risk cost (claims)",single:0.42,color:"var(--bg1)",text:"0.42%"},
+ {label:"Operating cost",single:0.32,color:"var(--bg3)",text:"0.32%"},
+ {label:"Net cost of capital",single:0.58,color:"var(--navy)",text:"0.58% · 40%"},
+ {label:"Tail funding, collection",single:0.13,color:"var(--bg4)",text:"0.13%"}
+],0.58);
+
+const filtersEl=document.getElementById("filters");let cur="ALL";
+const tb=document.querySelector("#reg tbody");
+function draw(){
+  const rs=REG.filter(r=>cur=="ALL"||CATMAP[r[0]]===cur);
+  tb.innerHTML=rs.map(r=>{const c=CATMAP[r[0]];const cls=c===0||c===1?"g":c===3?"a":c===4?"n":"";
+    return `<tr${c===0||c===1?' class="hl"':""}><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="num">${fmt(r[3])}</td><td><span class="chip ${cls}">${r[4]}</span></td><td>${r[6]}</td></tr>`}).join("");
+}
+[["ALL","All ("+REG.length+")"],...CATS.map((v,i)=>[i,v+" ("+REG.filter(r=>CATMAP[r[0]]===i).length+")"])].forEach(([k,t])=>{
+  const b=document.createElement("button");b.textContent=t;if(k==cur)b.className="on";
+  b.onclick=()=>{cur=k;[...filtersEl.children].forEach(c=>c.className="");b.className="on";draw()};
+  filtersEl.appendChild(b);
+});
+draw();
+
+function fit(){const z=Math.min(innerWidth/1600,(innerHeight-58)/900);document.documentElement.style.setProperty("--z",z.toFixed(4))}
+fit();addEventListener("resize",fit);
+const links=[...document.querySelectorAll("#nav a")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")=="#"+e.target.id))}})},{threshold:.35,rootMargin:"-58px 0px 0px 0px"});
+document.querySelectorAll("section.slide").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
