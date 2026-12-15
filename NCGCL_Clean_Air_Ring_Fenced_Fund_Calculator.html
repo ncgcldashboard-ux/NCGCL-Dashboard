@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring-Fenced Fund Leverage Calculator · Pakistan Clean Air Guarantee Facility · NCGCL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ncgcl-blue:#0C688D; --ncgcl-green:#39A935;
+  --petrol-900:#042B3B; --petrol-800:#004C66; --petrol-700:#035076; --petrol-600:#0C688D; --petrol-400:#007AA0; --petrol-300:#4FA0BC; --petrol-200:#A7C7D6; --petrol-100:#E3EEF3;
+  --green-800:#1F6A1D; --green-700:#2B8129; --green-600:#39A935; --green-100:#E6F4E2;
+  --ink-900:#061626; --ink-800:#0E2841; --ink-700:#1E293B; --ink-600:#33424F;
+  --slate-500:#5B6B7A; --slate-400:#7F7F7F; --slate-300:#AEAEAE; --slate-200:#C8D6E0; --slate-150:#E2E8F0; --slate-100:#EEF1F4; --slate-50:#F6F8FA;
+  --risk-high:#C00000; --risk-med:#BF9000; --risk-low:#2B8129;
+  --text-strong:var(--ink-800); --text-body:#1F2E3A; --text-muted:var(--slate-500);
+  --border-subtle:var(--slate-200); --border-strong:#9FB5C4;
+  --font-sans:"Figtree","Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --radius-sm:5px; --radius-md:8px; --radius-lg:12px;
+  --shadow-sm:0 1px 3px rgba(6,22,38,.08),0 1px 2px rgba(6,22,38,.04);
+  --shadow-md:0 4px 12px rgba(6,22,38,.08),0 2px 4px rgba(6,22,38,.05);
+  --focus-ring-shadow:0 0 0 3px rgba(0,122,160,.45);
+  --st-green:#2B8129; --st-amber:#BF9000; --st-red:#C00000; --st-black:#0E2841;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-body);background:var(--slate-50);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono,.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+a{color:var(--petrol-400)}
+/* ---------- header ---------- */
+.mast{background:#fff;border-bottom:1px solid var(--border-subtle)}
+.mast-in{max-width:1440px;margin:0 auto;padding:20px 32px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+.mast img{height:46px;display:block}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--petrol-600);font-weight:500}
+.mast h1{margin:4px 0 4px;font-size:30px;line-height:1.1;letter-spacing:-.015em;color:var(--text-strong);font-weight:700}
+.thesis{margin:0;color:var(--ink-600);font-size:15px;max-width:880px}
+.thesis b{color:var(--petrol-700);font-weight:600}
+.chips{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.chip{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);color:var(--ink-600);background:#fff;white-space:nowrap}
+.chip.dark{background:var(--petrol-800);color:#fff;border-color:var(--petrol-800)}
+/* ---------- layout ---------- */
+.wrap{max-width:1440px;margin:0 auto;padding:24px 32px 64px;display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:4px 0 12px}
+aside::-webkit-scrollbar{width:8px}aside::-webkit-scrollbar-thumb{background:var(--slate-200);border-radius:8px}
+.grp{padding:14px 18px 6px;border-bottom:1px solid var(--slate-150)}
+.grp:last-child{border-bottom:0}
+.grp h3{margin:0 0 10px;font-size:11px;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--petrol-600);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.f{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;margin-bottom:8px}
+.f label{font-size:12.5px;color:var(--ink-700);line-height:1.25}
+.f label small{display:block;color:var(--text-muted);font-size:11px}
+.inp{position:relative}
+.inp input,.inp select,select.full{width:100%;height:30px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:0 26px 0 8px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-800);background:#fff;text-align:right}
+.inp select,select.full{text-align:left;padding-right:6px;font-family:var(--font-sans)}
+.inp .u{position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--text-muted);font-family:var(--font-mono);pointer-events:none}
+input:focus,select:focus,button:focus-visible{outline:none;box-shadow:var(--focus-ring-shadow);border-color:var(--petrol-400)}
+select.full{height:32px;margin-bottom:8px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:2px 0 10px;color:var(--ink-700)}
+.chk input{margin-top:3px;accent-color:var(--petrol-600)}
+.ladder-in{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px 8px;align-items:center;font-size:12px;margin-bottom:8px}
+.ladder-in .h{font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.ladder-in .r{font-family:var(--font-mono);font-weight:600;color:var(--petrol-700)}
+.ladder-in input{height:28px}
+.btn{font-family:var(--font-sans);font-size:12.5px;font-weight:600;height:32px;padding:0 12px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:#fff;color:var(--ink-700);cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--petrol-300);background:var(--petrol-100)}
+.btn.primary{background:var(--petrol-600);border-color:var(--petrol-600);color:#fff}
+.btn.primary:hover{background:#0A5876}
+.btn.sm{height:28px;font-size:12px;padding:0 10px}
+.btn.on{background:var(--petrol-600);border-color:var(--petrol-600);color:#fff}
+main{min-width:0;display:flex;flex-direction:column;gap:24px}
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--border-subtle);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:14px 16px 12px;border-top:3px solid var(--petrol-600)}
+.kpi.g{border-top-color:var(--green-600)}
+.kpi .l{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.kpi .n{font-size:26px;font-weight:700;color:var(--text-strong);letter-spacing:-.015em;line-height:1.15;margin-top:4px}
+.kpi .s{font-size:12px;color:var(--ink-600);margin-top:2px}
+/* ---------- section / cards ---------- */
+section.card{background:#fff;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:22px 24px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.sh .no{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--green-700);font-weight:600;text-transform:uppercase}
+.sh h2{margin:2px 0 0;font-size:21px;letter-spacing:-.015em;color:var(--text-strong);font-weight:700;line-height:1.2}
+.sh p{margin:4px 0 0;color:var(--ink-600);font-size:13.5px;max-width:860px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-600);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid}
+.legend i.d{border-top-style:dashed}
+.legend i.box{width:11px;height:11px;border:0;border-radius:2px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--border-subtle);box-shadow:var(--shadow-md);border-radius:var(--radius-md);padding:8px 10px;font-size:12px;min-width:170px;opacity:0;transition:opacity .12s;z-index:5}
+.tip .t{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:4px}
+.tip .row{display:grid;grid-template-columns:14px auto 1fr;gap:6px;align-items:center;line-height:1.55}
+.tip .row i{display:block;width:12px;border-top:2px solid}
+.tip .row b{font-family:var(--font-mono);font-weight:600;color:var(--ink-800)}
+.tip .row span{color:var(--ink-600)}
+.tip .st{margin-top:4px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{font-size:12px;color:var(--text-muted);margin-top:8px;line-height:1.45}
+.callout{border-left:3px solid var(--petrol-600);background:var(--petrol-100);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:13px;color:var(--ink-700);margin-top:12px}
+.callout.g{border-left-color:var(--green-600);background:var(--green-100)}
+.callout b{color:var(--ink-800)}
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-family:var(--font-mono);font-weight:500;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-muted);text-align:left;padding:7px 8px 6px;border-bottom:1.5px solid var(--ink-800);vertical-align:bottom;line-height:1.25}
+td{padding:6px 8px;border-bottom:1px solid var(--slate-150);vertical-align:middle}
+td.n,th.n{text-align:right}
+td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{border-top:1.5px solid var(--ink-800);border-bottom:1.5px solid var(--ink-800);font-weight:600;background:var(--slate-50)}
+td:first-child{min-width:150px}
+td .id{font-family:var(--font-mono);font-weight:600;color:var(--green-700);margin-right:6px}
+td input.ti{width:64px;height:26px;border:1px solid var(--border-subtle);border-radius:4px;font-family:var(--font-mono);font-size:12px;text-align:right;padding:0 6px;color:var(--ink-800);background:#fff}
+td input.ti:hover{border-color:var(--petrol-300)}
+.elbar{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.elbar .b{height:8px;background:var(--petrol-600);border-radius:0 3px 3px 0;min-width:2px}
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;border:1px solid;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-GREEN{color:var(--st-green);border-color:#B5D9B4;background:#F1F8F0}
+.b-AMBER{color:#8A6800;border-color:#E6D49A;background:#FBF6E6}
+.b-RED{color:var(--st-red);border-color:#EBB3B3;background:#FCEFEF}
+.b-BLACK{color:#fff;border-color:var(--st-black);background:var(--st-black)}
+.tscroll{overflow:auto;max-height:560px;border:1px solid var(--slate-150);border-radius:var(--radius-md)}
+.tscroll table th{position:sticky;top:0;background:#fff;z-index:1}
+.tscroll td,.tscroll th{white-space:nowrap}
+/* claims path */
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mults{display:grid;grid-template-columns:110px repeat(20,minmax(0,1fr));gap:3px;align-items:center;margin-bottom:6px}
+.mults .lab{font-size:11.5px;color:var(--ink-600);line-height:1.2}
+.mults .yr{font-family:var(--font-mono);font-size:10px;color:var(--text-muted);text-align:center}
+.mults input{width:100%;height:26px;border:1px solid var(--border-subtle);border-radius:4px;font-family:var(--font-mono);font-size:11px;text-align:center;padding:0;color:var(--ink-800)}
+.mults input.hot{background:#FBF6E6;border-color:#E6D49A}
+.mults input.zero{color:var(--slate-300)}
+.mults .el{font-family:var(--font-mono);font-size:10.5px;text-align:center;color:var(--ink-700)}
+/* trigger matrix */
+.tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tm .c{border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:12px 14px;border-top:4px solid;background:#fff}
+.tm .c h4{margin:8px 0 6px;font-size:15px;color:var(--text-strong)}
+.tm .c .cond{font-size:12.5px;color:var(--ink-700);margin-bottom:8px}
+.tm .c .cond b{font-family:var(--font-mono);font-weight:600}
+.tm .c ul{margin:0;padding-left:16px;font-size:12.5px;color:var(--ink-700)}
+.tm .c li{margin-bottom:3px}
+.tm .c .who{margin-top:8px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+/* sensitivity grid */
+.sg td.cell{text-align:center;font-family:var(--font-mono);font-size:12px;border:2px solid #fff;padding:6px 4px}
+.sg td.rl{font-family:var(--font-mono);font-size:12px;white-space:nowrap}
+.sg tr.base td.rl{font-weight:700;color:var(--petrol-700)}
+.sg tr.base td.cell{outline:1.5px solid var(--petrol-700);outline-offset:-2px}
+.keyrow{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-600);margin-top:10px}
+.keyrow span{display:inline-flex;align-items:center;gap:6px}
+.keyrow i{width:14px;height:14px;border-radius:3px;display:inline-block}
+/* governance */
+.gov{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gov .c{border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 16px;border-left:3px solid var(--petrol-600)}
+.gov .c.g{border-left-color:var(--green-600)}
+.gov h4{margin:0 0 8px;font-size:14.5px;color:var(--text-strong);display:flex;gap:8px;align-items:center}
+.gov h4 .k{font-family:var(--font-mono);font-size:11px;color:var(--green-700)}
+.gov ul{margin:0;padding-left:16px;font-size:12.8px;color:var(--ink-700)}
+.gov li{margin-bottom:4px}
+.gov li b{color:var(--ink-800)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:6px 0 16px;border:1px solid var(--border-subtle);border-radius:var(--radius-md);overflow:hidden}
+.flow div{padding:10px 12px;font-size:12px;color:var(--ink-700);border-right:1px solid var(--border-subtle);background:#fff}
+.flow div:last-child{border-right:0}
+.flow div b{display:block;font-size:12.5px;color:var(--petrol-700);margin-bottom:2px}
+.flow div .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--text-muted);text-transform:uppercase}
+footer{max-width:1440px;margin:0 auto;padding:0 32px 40px;font-size:11.5px;color:var(--text-muted)}
+footer .line{border-top:1px solid var(--border-subtle);padding-top:12px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media (max-width:1100px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}.kpis{grid-template-columns:repeat(2,1fr)}.two,.gov{grid-template-columns:1fr}.tm{grid-template-columns:1fr 1fr}.mast-in{grid-template-columns:1fr}.chips{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+@media print{body{background:#fff}aside{display:none}.wrap{grid-template-columns:1fr;padding:0 12px}section.card,.kpi{box-shadow:none;break-inside:avoid}.tscroll{max-height:none;overflow:visible}.presets,.btn{display:none}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-in">
+  <img src="data:image/png;base64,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" alt="NCGCL">
+  <div>
+    <div class="eyebrow">Pakistan Clean Air Guarantee Facility · ADB CAFER · Ring-fenced fund</div>
+    <h1>Ring-Fenced Fund Leverage Calculator</h1>
+    <p class="thesis">Leverage is <b>earned, not scheduled</b>. The fund steps up from 1.0x to 3.0x only when investment income and the risk part of fees cover the losses the windows are expected to generate, and it steps down fast when claims run above appetite. <b>Expected losses are paid from income, never from capital.</b></p>
+  </div>
+  <div class="chips">
+    <span class="chip dark">Draft for discussion</span>
+    <span class="chip">Internal · 15 Dec 2026</span>
+    <span class="chip">Calibrated to plan v0.7</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+<aside id="panel">
+  <div class="grp">
+    <h3>Fund and income <button class="btn sm" id="reset" title="Restore all defaults">Reset</button></h3>
+    <div class="f"><label>Ring-fenced capital<small>FIL proceeds, held in PKR</small></label><div class="inp"><input id="usd" type="number" step="0.5" value="25"><span class="u">US$M</span></div></div>
+    <div class="f"><label>PKR per US$ today<small>plan v0.7 rate; update on the day</small></label><div class="inp"><input id="fx" type="number" step="0.1" value="277.8"><span class="u">PKR</span></div></div>
+    <div class="f"><label>Investment yield<small>T-bills / GoP Ijara Sukuk</small></label><div class="inp"><input id="y" type="number" step="0.25" value="10"><span class="u">%</span></div></div>
+    <div class="f"><label>Management fee to NCGCL<small>% of opening fund a year</small></label><div class="inp"><input id="m" type="number" step="0.1" value="1"><span class="u">%</span></div></div>
+    <div class="f"><label>PKR depreciation<small>for the US$ view and FIL</small></label><div class="inp"><input id="dep" type="number" step="0.5" value="5"><span class="u">%</span></div></div>
+    <div class="f"><label>First programme year</label><div class="inp"><input id="y0" type="number" step="1" value="2028"><span class="u"></span></div></div>
+  </div>
+  <div class="grp">
+    <h3>Guarantee book</h3>
+    <div class="f"><label>Use of permitted capacity<small>headroom kept below the rung</small></label><div class="inp"><input id="util" type="number" step="5" value="90"><span class="u">%</span></div></div>
+    <div class="f"><label>Year-1 ramp-up<small>share of rung used in year 1</small></label><div class="inp"><input id="ramp" type="number" step="5" value="50"><span class="u">%</span></div></div>
+    <label class="f" style="display:block;margin-bottom:4px"><span style="font-size:12.5px;color:var(--ink-700)">Guarantee fee credited to the fund</span></label>
+    <select id="feemode" class="full">
+      <option value="risk" selected>Risk part: EL + 0.5% margin (v0.7)</option>
+      <option value="full">Full fee: EL + 0.75% + 0.5%</option>
+      <option value="margin">Margin only: 0.5%</option>
+      <option value="none">None: income only (strict)</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="reprice" checked><span>Re-price new guarantees each year to observed EL (three-year average, never below the priced EL)</span></label>
+    <div class="f"><label>Recovery lag<small>years from claim to recovery</small></label><div class="inp"><input id="lag" type="number" step="1" min="0" max="5" value="2"><span class="u">yrs</span></div></div>
+  </div>
+  <div class="grp">
+    <h3>Leverage ladder</h3>
+    <div class="ladder-in" id="ladderIn">
+      <span class="h">Rung</span><span class="h">Multiple</span><span class="h">Earliest year</span>
+    </div>
+    <div class="f"><label>Seasoning at each rung<small>years before the next step</small></label><div class="inp"><input id="season" type="number" step="1" min="1" value="2"><span class="u">yrs</span></div></div>
+    <p class="note" style="margin-top:0">Hard ceiling 3.0x (plan v0.7). Rungs above 3.0x are shown in the sensitivity grid only.</p>
+  </div>
+  <div class="grp">
+    <h3>Claims basis</h3>
+    <select id="cbasis" class="full">
+      <option value="cal" selected>Calibrated by window: PD × LGD</option>
+      <option value="flat">Flat net claim rate (override)</option>
+    </select>
+    <div class="f" id="flatRow"><label>Flat net claim rate<small>% of guarantees outstanding</small></label><div class="inp"><input id="flat" type="number" step="0.25" value="2.5"><span class="u">%</span></div></div>
+    <select id="lgdmode" class="full">
+      <option value="base" selected>Recoveries at window LGD</option>
+      <option value="zero">Zero recovery (LGD 100%)</option>
+    </select>
+  </div>
+  <div class="grp">
+    <h3>Stress triggers</h3>
+    <div class="f"><label>Watch above<small>net claim rate, % a year</small></label><div class="inp"><input id="tA" type="number" step="0.25" value="3"><span class="u">%</span></div></div>
+    <div class="f"><label>Step down at<small>net claim rate</small></label><div class="inp"><input id="tR" type="number" step="0.25" value="4"><span class="u">%</span></div></div>
+    <div class="f"><label>Suspend at<small>net claim rate</small></label><div class="inp"><input id="tB" type="number" step="0.25" value="6"><span class="u">%</span></div></div>
+    <div class="f"><label>Income cover to step up<small>income ÷ expected net claims</small></label><div class="inp"><input id="hurdle" type="number" step="0.05" value="1.25"><span class="u">x</span></div></div>
+    <div class="f"><label>Capital floor: watch<small>fund ÷ reference capital</small></label><div class="inp"><input id="fA" type="number" step="5" value="100"><span class="u">%</span></div></div>
+    <div class="f"><label>Capital floor: step down</label><div class="inp"><input id="fR" type="number" step="5" value="90"><span class="u">%</span></div></div>
+    <div class="f"><label>Capital floor: suspend<small>plan v0.7 trigger</small></label><div class="inp"><input id="fB" type="number" step="5" value="75"><span class="u">%</span></div></div>
+    <div class="f"><label>Cooling-off<small>green years before re-stepping</small></label><div class="inp"><input id="cool" type="number" step="1" min="1" value="2"><span class="u">yrs</span></div></div>
+    <label style="font-size:12.5px;color:var(--ink-700)">Capital floor measured in</label>
+    <select id="floorbasis" class="full" style="margin-top:4px">
+      <option value="pkr" selected>PKR, nominal (initial rupee capital)</option>
+      <option value="usd">US$, after PKR depreciation</option>
+    </select>
+  </div>
+  <div class="grp">
+    <h3>FIL capital return</h3>
+    <label class="chk"><input type="checkbox" id="fil"><span>Return capital in step with the FIL: US$1.25M a year from year 6 (25 years, 5-year grace), paid in PKR at the depreciated rate</span></label>
+  </div>
+</aside>
+
+<main>
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">01 · Fund path</div><h2>The Fund Grows While It Earns Its Leverage</h2>
+      <p id="s1p">Ring-fenced fund at year end under the governed ladder, against the same ladder run on the calendar alone with no stress triggers.</p></div></div>
+    <div class="legend" id="lg1"></div>
+    <div class="chart" id="c1"></div>
+    <div class="callout g" id="s1c"></div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">02 · Leverage</div><h2>From 1.0x to 3.0x, One Rung at a Time</h2>
+      <p>Calendar ladder (the earliest a rung may open), the rung the credit committee permits after the gates and triggers, and effective leverage (guarantees outstanding ÷ fund). The strip under the axis shows each year's status.</p></div></div>
+    <div class="legend" id="lg2"></div>
+    <div class="chart" id="c2"></div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">03 · Claims path</div><h2>Claims Path and Stress Triggers</h2>
+      <p>Each year's PD is the calibrated portfolio PD times the multiplier below; tick a year to assume zero recovery (LGD 100%) in it. Years 1–2 are seasoning (no claims). Pick a preset or type your own; the net claim rate is PD × LGD on guarantees outstanding.</p></div></div>
+    <div class="presets" id="presets"></div>
+    <div class="mults" id="mults"></div>
+    <div class="legend" id="lg3" style="margin-top:14px"></div>
+    <div class="chart" id="c3"></div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">04 · Calibration</div><h2>Default, Loss and Claim Rates by Window</h2>
+      <p>PD, cover and tenor by window from the v0.7 model (no fee cuts). LGD is rescaled so the portfolio averages 45% (PD-weighted), keeping each window's relative severity: W1 e-2/3W and W7 cooking stay highest on small unsecured tickets. v0.7 used a 55.6% LGD floor. Exposure follows capital allocation, so the portfolio claim rate is the allocation-weighted EL. Edit any cell; the whole model re-runs.</p></div>
+      <button class="btn sm" id="resetW">Restore default values</button></div>
+    <div style="overflow:auto"><table id="wtab"></table></div>
+    <div class="callout" id="s4c"></div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">05 · Capacity</div><h2>What the Fund Can Support</h2>
+      <p>Guarantees outstanding and the loans behind them (guarantees ÷ window cover), against the fund that backs them. Cumulative figures count each guarantee once, when issued.</p></div></div>
+    <div class="legend" id="lg5"></div>
+    <div class="chart" id="c5"></div>
+    <h3 style="font-size:14px;margin:20px 0 8px;color:var(--text-strong)">The Ladder: What Each Rung Supports and What It Can Absorb</h3>
+    <div style="overflow:auto"><table id="ltab"></table></div>
+    <p class="note">Break-even net claim rate: the loss rate at which income (investment yield less management fee, plus the fee credited to the fund) exactly covers net claims at that rung, so the fund neither grows nor shrinks. Above it, capital is consumed.</p>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">06 · Stress triggers</div><h2>Trigger Matrix: Slow Up, Fast Down</h2>
+      <p>Tested at each year end (quarterly in operation). The worst condition sets the status. Watch slows the ladder, Step down reverses it, Suspend stops it. Steps down are automatic and need no approval; steps up need every gate and a decision.</p></div></div>
+    <div class="tm" id="tm"></div>
+    <div class="callout" id="gates"></div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">07 · Sensitivity</div><h2>Steady-State Fund Growth by Rung and Net Claim Rate</h2>
+      <p>Annual fund growth in PKR once the book is seasoned: yield − management fee + effective leverage × (fee credited − net claim rate). The outlined row is the calibrated portfolio EL.</p></div></div>
+    <div style="overflow:auto"><table class="sg" id="sg"></table></div>
+    <div class="keyrow">
+      <span><i style="background:#CFE3EC"></i>Income cover at or above the step-up hurdle</span>
+      <span><i style="background:#F4E6B8"></i>Income covers losses, but below the hurdle: hold</span>
+      <span><i style="background:#F2C4C4"></i>Losses exceed income: capital is eroding</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">08 · Governance</div><h2>Guardrails Against Capital Erosion</h2>
+      <p>The structure keeps the fund whole by design, not by discretion: rules that bind before judgement is needed.</p></div></div>
+    <div class="flow">
+      <div><span class="k">1 · Source</span><b>ADB FIL</b>Up to US$25M to the Government; 25 years, 5-year grace</div>
+      <div><span class="k">2 · Trustee</span><b>SBP trust</b>Ring-fenced Sub-Guarantee Account; capital in PKR sovereign paper</div>
+      <div><span class="k">3 · Manager</span><b>NCGCL</b>Issues guarantees, certifies claims under the Project Agreement; 1% fee</div>
+      <div><span class="k">4 · Lenders</span><b>PFIs</b>Banks, MFBs, NBFCs keep 60–75% of each loss, pari passu</div>
+      <div><span class="k">5 · Borrowers</span><b>Seven windows</b>Transport, industry, solar and batteries, green agriculture, cooking</div>
+    </div>
+    <div class="gov">
+      <div class="c"><h4><span class="k">G1</span>Ring-Fencing and Permitted Uses</h4><ul>
+        <li><b>Four outflows only:</b> claims, the 1% management fee, approved third-party contracts, and FIL capital returns. No dividends, no lending to NCGCL, no cross-subsidy to other programmes.</li>
+        <li><b>Investment policy:</b> PKR sovereign paper only (T-bills, GoP Ijara Sukuk for Shariah compliance), held by SBP; no equities, no corporate credit, no FX positions.</li>
+        <li><b>Liquidity buffer:</b> at least 12 months of expected gross claims in paper of 3 months or less, so a claim is never paid by selling long paper at a loss.</li>
+        <li><b>Income-only cost rule (v0.7):</b> the management fee and costs are paid from investment income; any shortfall is deferred, never drawn from capital.</li></ul></div>
+      <div class="c"><h4><span class="k">G2</span>Hard Limits That Never Move</h4><ul>
+        <li><b>Exposure ceiling 3.0x</b> of the fund (lower of current fund and reference capital); the ladder lives inside it.</li>
+        <li><b>No first loss, no 100% cover:</b> cover 25–40% pari passu; lenders keep 60–75% of every loss and recoveries are shared pro rata.</li>
+        <li><b>Concentration:</b> no window above 30% of capital; payout cap per PFI portfolio 10–12%, so one lender's book can never draw more than its cap.</li>
+        <li><b>Capital floor 75%:</b> below it, new issuance stops automatically and the Trustee may refuse to register new guarantees.</li></ul></div>
+      <div class="c g"><h4><span class="k">G3</span>Decision Rights</h4><ul>
+        <li><b>NCGCL Credit Committee:</b> monitors claims monthly, tests triggers quarterly, proposes step-ups, applies step-downs at once.</li>
+        <li><b>NCGCL Board Risk Committee:</b> approves every step-up; reviews any Step-down or Suspend within 30 days.</li>
+        <li><b>Steering Committee</b> (SBP chair, SECP, MoF, ADB; NCGCL Member): ratifies rungs above 2.0x; receives a recovery plan within 90 days of a suspension.</li>
+        <li><b>Trustee (SBP):</b> pays certified claims, enforces the floor, reports the fund balance independently each quarter.</li></ul></div>
+      <div class="c g"><h4><span class="k">G4</span>Early Warning by Window</h4><ul>
+        <li><b>Leading indicators monthly:</b> PAR30 and PAR90 by window and PFI, vintage loss curves, claims against priced EL.</li>
+        <li><b>Window brake:</b> a window whose net claims exceed 1.5× its priced EL for two quarters is frozen and re-priced; above 2.0× it closes to new issuance, and its unused limit returns to the pool.</li>
+        <li><b>Re-pricing:</b> fees reset each year to observed EL (three-year average) + 0.75% operating allowance + 0.5% risk margin.</li>
+        <li><b>Independent validation:</b> PD and LGD by window re-estimated each year by the risk function and checked by the external verifier.</li></ul></div>
+      <div class="c"><h4><span class="k">G5</span>Earning a Step Up</h4><ul id="g5"></ul></div>
+      <div class="c"><h4><span class="k">G6</span>Alignment of the Manager</h4><ul>
+        <li><b>Fee on the fund, not on volume:</b> 1% of the fund pays NCGCL for a bigger, healthier fund, not for issuing more guarantees.</li>
+        <li><b>Proposed:</b> half the management fee is deferred in any year the fund is in Step-down or Suspend, and paid only after two green years.</li>
+        <li><b>Disclosure:</b> fund balance, leverage, claims and status published to the Steering Committee each quarter, with this model re-run on actuals.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">09 · Projection</div><h2>Year-by-Year Projection (Governed Ladder)</h2>
+      <p id="s9p">Amounts in PKR million unless shown otherwise.</p></div>
+      <button class="btn sm primary" id="csv">Download CSV</button></div>
+    <div class="tscroll"><table id="ytab"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="sh"><div><div class="no">10 · Method</div><h2>How the Model Works</h2></div></div>
+    <div class="two" style="font-size:13px;color:var(--ink-700)">
+      <div>
+        <p style="margin-top:0"><b>Annual engine.</b> At the start of each year the permitted rung sets a target book: rung × use of capacity × opening fund (year 1 scaled by the ramp-up). Last year's guarantees run off at the window-weighted rate (2 ÷ tenor, capped at 100% for revolving lines); new issuance fills the gap. Nothing is issued while suspended, and existing guarantees are never cancelled, so effective leverage can sit above the rung after a step-down until the book runs off.</p>
+        <p><b>Fund.</b> Closing fund = opening fund + investment income − management fee + fee credited to the fund − gross claims + recoveries − FIL return. Investment income and the management fee are on the opening fund; fees and claims on the average book.</p>
+        <p><b>Claims.</b> Gross claims = PD × average guarantees outstanding (pari passu cover pays its share of the defaulted balance). Recoveries of (1 − LGD) come back after the recovery lag. The net claim rate (PD × LGD) is the expected loss, the figure tested against the triggers.</p>
+      </div>
+      <div>
+        <p style="margin-top:0"><b>Status.</b> Worst of: net claim rate against the three thresholds; capital ratio (fund ÷ reference capital, less any FIL capital returned) against the three floors; and income cover (investment income − fee + fee credited, ÷ expected net claims) below 1.0x (step down) or below the hurdle (watch).</p>
+        <p><b>Step-up gates.</b> Green year; seasoning met; cooling-off met after any step-down; the calendar allows the next rung; capital ratio at or above the watch floor; and forward income cover at the next rung at or above the hurdle, using the higher of this year's claim rate, the two-year average, and the priced EL.</p>
+        <p><b>Watch slows, it does not freeze.</b> When the only Watch condition is claims above appetite, a step-up is still possible after double seasoning if forward income cover on re-priced fees clears the hurdle. A Watch on capital or income cover blocks any step-up.</p>
+        <p><b>Calendar-only comparator.</b> The same ladder applied on the earliest years with no gates or triggers. The gap between the two lines is the capital the guardrails protect.</p>
+        <p><b>Limits of the model.</b> Annual steps; window mix held at the capital allocation; no pipeline constraint beyond use of capacity and the year-1 ramp; fees on new guarantees re-priced each year to the three-year observed EL when the re-pricing box is ticked (existing guarantees keep their fee until they run off); untick it for the stricter case of no re-pricing.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<footer><div class="line">
+  <span>Source: NCGCL, Pakistan Clean Air Guarantee Facility, Business and Operating Plan v0.7 (11 Dec 2026) and the v0.7 model (no fee cuts): window allocations, cover, tenor, PD and pricing; LGD rescaled to a 45% portfolio average (NCGCL, 15 Dec 2026). Fund, yield, fee and ladder assumptions as set in the panel. Indicative; for internal discussion.</span>
+  <span class="mono" style="white-space:nowrap">NATIONAL CREDIT GUARANTEE COMPANY LIMITED · DECEMBER 2026</span>
+</div></footer>
+
+<div class="tip" id="tip"></div>
+
+<script>
+"use strict";
+/* ============================================================ data */
+const WIN0 = [
+  {id:'W1',  name:'E-2/3W',                      alloc:2.50, cover:35, tenor:2.5,  pd:2.7, lgd:56.3},
+  {id:'W2',  name:'EV supply chain',             alloc:2.00, cover:40, tenor:0.75, pd:4.0, lgd:43.4},
+  {id:'W3a', name:'E-LCV fleets',                alloc:3.00, cover:30, tenor:5.0,  pd:4.5, lgd:43.4},
+  {id:'W3b', name:'E-buses',                     alloc:5.00, cover:25, tenor:6.0,  pd:2.5, lgd:43.4},
+  {id:'W4',  name:'Industry: boilers, filters',  alloc:5.50, cover:30, tenor:5.0,  pd:4.0, lgd:43.4},
+  {id:'W5',  name:'Solar & Batteries',           alloc:3.00, cover:30, tenor:4.5,  pd:4.0, lgd:43.4},
+  {id:'W6',  name:'Green Agri: residue machinery',alloc:2.00, cover:30, tenor:4.0,  pd:5.0, lgd:43.4},
+  {id:'W6s', name:'Green Agri: solar tubewells', alloc:0.75, cover:30, tenor:4.0,  pd:4.5, lgd:43.4},
+  {id:'W6b', name:'Green Agri: biologics',       alloc:0.25, cover:30, tenor:0.5,  pd:5.0, lgd:43.4},
+  {id:'W7',  name:'Clean cooking pilot',         alloc:1.00, cover:40, tenor:1.5,  pd:3.0, lgd:62.5}
+];
+const OPEX = 0.75, MARGIN = 0.50;   // % a year on guaranteed outstanding (v0.7 pricing)
+const RUNGS0 = [{x:1.0,e:1},{x:1.5,e:4},{x:2.0,e:7},{x:2.5,e:10},{x:3.0,e:13}];
+const N = 20;
+const PRESETS = {
+  base:   {name:'Base (calibrated)', m:t=>t<=2?0:1, zero:false},
+  low:    {name:'Benign (PD ×0.8)', m:t=>t<=2?0:0.8, zero:false},
+  pd15:   {name:'PD ×1.5', m:t=>t<=2?0:1.5, zero:false},
+  pd2:    {name:'PD ×2', m:t=>t<=2?0:2, zero:false},
+  shock:  {name:'Shock: PD ×2.5 in years 8–10', m:t=>t<=2?0:(t>=8&&t<=10?2.5:1), zero:false},
+  rising: {name:'Slow deterioration', m:t=>t<=2?0:+(1+ (t-3)*0.06).toFixed(2), zero:false},
+  severe: {name:'Severe: PD ×2, zero recovery, years 6–9', m:t=>t<=2?0:(t>=6&&t<=9?2:1), zero:false, z:t=>t>=6&&t<=9}
+};
+let WIN = JSON.parse(JSON.stringify(WIN0));
+let MULT = Array.from({length:N},(_,i)=>PRESETS.base.m(i+1));
+let activePreset = 'base';
+let ZERO = Array(N).fill(false);
+
+/* ============================================================ helpers */
+const $ = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const el = (tag, attrs={}, kids=[]) => { const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs)) { if (k==='text') e.textContent=v; else if (k==='cls') e.className=v; else e.setAttribute(k,v); }
+  for (const c of [].concat(kids)) if (c!=null) e.append(c); return e; };
+const SVGNS = 'http://www.w3.org/2000/svg';
+const sv = (tag, attrs={}) => { const e = document.createElementNS(SVGNS, tag); for (const [k,v] of Object.entries(attrs)) e.setAttribute(k,v); return e; };
+const pct = (v,d=1) => (v*100).toFixed(d)+'%';
+const fx1 = v => v.toFixed(1);
+const STL = {GREEN:'Green', AMBER:'Watch', RED:'Step down', BLACK:'Suspend'};
+const STC = {GREEN:'#2B8129', AMBER:'#BF9000', RED:'#C00000', BLACK:'#0E2841'};
+
+/* ============================================================ inputs */
+function buildLadderInputs(){
+  const box = $('ladderIn');
+  RUNGS0.forEach((r,i)=>{
+    box.append(el('span',{cls:'r',text:'R'+(i+1)}));
+    const a = el('div',{cls:'inp'},[el('input',{id:'rx'+i,type:'number',step:'0.25',value:r.x}), el('span',{cls:'u',text:'x'})]);
+    const b = el('div',{cls:'inp'},[el('input',{id:'re'+i,type:'number',step:'1',min:'1',max:'20',value:r.e}), el('span',{cls:'u',text:'Y'})]);
+    box.append(a,b);
+  });
+  $('re0').disabled = true;
+}
+function portfolio(){
+  const tot = WIN.reduce((s,w)=>s+w.alloc,0) || 1;
+  let pd=0, el_=0, fee=0, loanMult=0, run=0;
+  const rows = WIN.map(w=>{
+    const s = w.alloc/tot, EL = w.pd/100*w.lgd/100, f = EL + (OPEX+MARGIN)/100;
+    const ro = Math.min(1, 2/Math.max(w.tenor,0.01));
+    pd += s*w.pd/100; el_ += s*EL; fee += s*f; loanMult += s/(w.cover/100); run += s*ro;
+    return {...w, s, EL, fee:f, ro};
+  });
+  return {rows, tot, pd, el:el_, lgd: pd>0? el_/pd : 0, fee, loanMult, cover: 1/loanMult, runoff: run};
+}
+function params(){
+  const P = portfolio();
+  const rungs = RUNGS0.map((_,i)=>({x:num('rx'+i), e: i===0?1:Math.max(1,Math.round(num('re'+i)))}));
+  const basis = $('cbasis').value;
+  const flat = num('flat')/100;
+  const zero = $('lgdmode').value==='zero';
+  const lgd = zero ? 1 : P.lgd;
+  const pdBase = basis==='cal' ? P.pd : (P.lgd>0? flat/P.lgd : flat);   // flat mode: back out PD at the portfolio LGD
+  const feeMode = $('feemode').value;
+  const feeFund = feeMode==='full' ? P.fee : feeMode==='risk' ? P.el + MARGIN/100 : feeMode==='margin' ? MARGIN/100 : 0;
+  return {
+    P, usd:num('usd'), fx:num('fx'), y:num('y')/100, m:num('m')/100, dep:num('dep')/100, y0:Math.round(num('y0')),
+    util:num('util')/100, ramp:num('ramp')/100, lag:Math.max(0,Math.round(num('lag'))), feeFund, feeMode,
+    rungs, season:Math.max(1,Math.round(num('season'))), cool:Math.max(1,Math.round(num('cool'))),
+    basis, flat, zero, lgd, lgdBase:P.lgd, pdBase, pricedEL:P.el,
+    tA:num('tA')/100, tR:num('tR')/100, tB:num('tB')/100, hurdle:num('hurdle'),
+    fA:num('fA')/100, fR:num('fR')/100, fB:num('fB')/100, floorUSD:$('floorbasis').value==='usd',
+    fil:$('fil').checked, runoff:P.runoff, loanMult:P.loanMult, reprice:$('reprice').checked,
+    addOn: feeMode==='full' ? (OPEX+MARGIN)/100 : (feeMode==='risk'||feeMode==='margin') ? MARGIN/100 : 0, elPart: feeMode==='full'||feeMode==='risk'
+  };
+}
+
+/* ============================================================ engine */
+function simulate(p, governed){
+  const F0 = p.usd * p.fx;                      // PKR million
+  let F = F0, E = 0, k = 0, yrsAt = 0, green = 0, needCool = false, susp = false;
+  let filUSD = 0, filPKR = 0, feeBook = p.feeFund;
+  const gross = [], lgdArr = [], rows = [];
+  const lastRung = p.rungs.length - 1;
+  for (let t=1; t<=N; t++){
+    let calK = 0; p.rungs.forEach((r,i)=>{ if (r.e<=t) calK = Math.max(calK,i); });
+    // a later rung may carry an earlier year than a lower one; enforce order
+    for (let i=1;i<=calK;i++) if (p.rungs[i].e < p.rungs[i-1].e) { calK = i-1; break; }
+    if (!governed) k = calK;
+    const rung = p.rungs[k].x;
+    const permitted = susp ? 0 : rung;
+    const target = permitted * p.util * F * (t===1 ? p.ramp : 1);
+    const Eopen = E, Ea = E*(1-p.runoff);
+    const newG = susp ? 0 : Math.max(0, target - Ea);
+    const Eend = Ea + newG, aE = (Eopen+Eend)/2;
+    const obs = rows.slice(-3).filter(r=>r.pd>0).map(r=>r.nrate);
+    const obsEL = obs.length ? obs.reduce((a,b)=>a+b,0)/obs.length : 0;
+    const feeNew = (p.elPart ? (p.reprice ? Math.max(p.pricedEL, obsEL) : p.pricedEL) : 0) + p.addOn;
+    const feeRate = Eend>0 ? (Ea*feeBook + newG*feeNew)/Eend : feeNew;
+    feeBook = feeRate;
+    const pd = p.pdBase * MULT[t-1];
+    const lgd = (p.zero || ZERO[t-1]) ? 1 : p.lgdBase;
+    const nrate = pd*lgd;
+    const g = pd * aE;
+    gross.push(g); lgdArr.push(lgd);
+    const rec = (t-1-p.lag >= 0) ? gross[t-1-p.lag]*(1-lgdArr[t-1-p.lag]) : 0;
+    const inv = p.y*F, mg = p.m*F, fees = feeRate*aE;
+    const deprec = Math.pow(1+p.dep, t);
+    let fil = 0;
+    if (p.fil && t>=6 && filUSD < p.usd - 1e-9){ const u = Math.min(1.25*(p.usd/25), p.usd-filUSD); filUSD += u; fil = u*p.fx*deprec; filPKR += fil; }
+    const Fend = F + inv - mg + fees - g + rec - fil;
+    const ref = p.floorUSD ? (p.usd - filUSD)*p.fx*deprec : F0*(p.usd - filUSD)/p.usd;
+    const capR = ref>0 ? Fend/ref : (Fend>0? 9 : 0);
+    const expNet = nrate*aE;
+    const ic = expNet>1e-9 ? (inv - mg + fees)/expNet : Infinity;
+    const reasons = [];
+    let st = 'GREEN';
+    const up = s => { const o={GREEN:0,AMBER:1,RED:2,BLACK:3}; if (o[s]>o[st]) st=s; };
+    if (nrate >= p.tB) { up('BLACK'); reasons.push('claims ≥ suspend level'); }
+    else if (nrate >= p.tR) { up('RED'); reasons.push('claims ≥ step-down level'); }
+    else if (nrate > p.tA) { up('AMBER'); reasons.push('claims above appetite'); }
+    if (capR < p.fB) { up('BLACK'); reasons.push('capital below suspend floor'); }
+    else if (capR < p.fR) { up('RED'); reasons.push('capital below step-down floor'); }
+    else if (capR < p.fA) { up('AMBER'); reasons.push('capital below reference'); }
+    if (ic < 1) { up('RED'); reasons.push('income does not cover losses'); }
+    else if (ic < p.hurdle) { up('AMBER'); reasons.push('income cover below hurdle'); }
+    const prevN = t>1 ? rows[t-2].nrate : nrate;
+    const ce = Math.max(nrate, (nrate+prevN)/2, p.pricedEL*(p.zero? 1/p.lgdBase : 1));
+    let action = '';
+    const row = {t, year:p.y0+t-1, calRung:p.rungs[calK].x, rung, permitted, susp, st, reasons,
+      Fopen:F, inv, mg, fees, feeRate, feeNew, gross:g, rec, fil, Fend, Eopen, newG, Eend, aE, pd, lgd, nrate,
+      eff: Fend>0 ? Eend/Fend : 0, capR, ic, ref, deprec, loans:Eend*p.loanMult, newLoans:newG*p.loanMult};
+    F = Fend; E = Eend; yrsAt++;
+    if (governed){
+      if (st==='BLACK'){ if(!susp) action='Suspend new issuance'; else action='Remain suspended'; susp = true; k = 0; green = 0; yrsAt = 0; needCool = true; }
+      else if (st==='RED'){ if (susp){action='Remain suspended';} else if (k>0){ k--; action='Step down to '+p.rungs[k].x.toFixed(1)+'x'; } else action='Hold at lowest rung; tighten'; green = 0; yrsAt = 0; needCool = true; }
+      else if (st==='AMBER'){
+        green = 0;
+        const claimsOnly = reasons.every(x=>x==='claims above appetite');
+        if (susp) action = 'Remain suspended';
+        else if (k < lastRung && claimsOnly){
+          const nx = p.rungs[k+1].x, Lu = nx*p.util, icNext = (p.y - p.m + feeNew*Lu)/(ce*Lu);
+          const ok = nrate <= prevN + 1e-9 && p.rungs[k+1].e <= t+1 && yrsAt >= 2*p.season && !needCool && capR >= p.fA && icNext >= p.hurdle;
+          if (ok){ k++; yrsAt = 0; action = 'Slow step up to '+nx.toFixed(1)+'x (double seasoning)'; } else action = 'Hold; ladder slowed' + (nrate > prevN + 1e-9 ? ' (claims rising)' : '');
+        } else action = 'Hold; no step-up';
+      }
+      else {
+        green++;
+        if (susp){ if (green >= p.cool){ susp=false; k=0; yrsAt=0; needCool=false; action='Re-open at '+p.rungs[0].x.toFixed(1)+'x'; } else action='Remain suspended (cooling-off)'; }
+        else if (k < lastRung){
+          const nx = p.rungs[k+1].x, Lu = nx*p.util;
+          const icNext = (p.y - p.m + feeNew*Lu)/(ce*Lu);
+          const okCal = p.rungs[k+1].e <= t+1, okSeason = yrsAt >= p.season, okCool = !needCool || green >= p.cool, okCap = capR >= p.fA, okIC = icNext >= p.hurdle;
+          row.gate = {okCal, okSeason, okCool, okCap, okIC, icNext, nx};
+          if (okCal && okSeason && okCool && okCap && okIC){ k++; yrsAt = 0; needCool = false; action = 'Step up to '+nx.toFixed(1)+'x'; }
+          else action = 'Hold' + (!okCal?' (calendar)':!okSeason?' (seasoning)':!okCool?' (cooling-off)':!okIC?' (income cover)':!okCap?' (capital)':'');
+        } else action = 'At ceiling';
+      }
+    }
+    row.action = action;
+    rows.push(row);
+  }
+  return rows;
+}
+
+/* ============================================================ units */
+let UNIT = 'pkr';
+function money(vPKRm, t, p, short){
+  const f = (x)=> Math.abs(x)>=100 ? Math.round(x).toLocaleString('en-US') : x.toFixed(1);
+  if (UNIT==='pkr'){ const b = vPKRm/1000; return (short?'':'PKR ')+f(b)+'B'; }
+  const d = UNIT==='usdd' ? Math.pow(1+p.dep, t) : 1;
+  const u = vPKRm/(p.fx*d); return (short?'':'US$')+f(u)+'M';
+}
+function conv(vPKRm, t, p){ if (UNIT==='pkr') return vPKRm/1000; const d = UNIT==='usdd'? Math.pow(1+p.dep,t):1; return vPKRm/(p.fx*d); }
+const unitLabel = () => UNIT==='pkr' ? 'PKR billion' : UNIT==='usd' ? 'US$ million at today’s rate' : 'US$ million after PKR depreciation';
+
+/* ============================================================ charts */
+function niceMax(v){ if (v<=0) return 1; const e = Math.pow(10, Math.floor(Math.log10(v))); const f = v/e; const n = f<=1?1:f<=1.2?1.2:f<=1.5?1.5:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:f<=6?6:f<=8?8:10; return n*e; }
+function legend(host, items){
+  host.replaceChildren(...items.map(it=>{
+    const i = el('i',{cls: it.box?'box':(it.dash?'d':'')}); if (it.box) i.style.background = it.color; else i.style.borderTopColor = it.color;
+    return el('span',{},[i, el('span',{text:it.name})]);
+  }));
+}
+function chart(host, cfg){
+  // cfg: {xs, series:[{name,color,vals,dash,step,bar,width,fmt}], yfmt, ymax, refs:[{v,label,color}], status:[...], tipExtra:(i)=>[...], H}
+  const W = 900, H = cfg.H || 300, mL = 56, mR = 18, mT = 14, mB = cfg.status ? 44 : 28;
+  const pw = W-mL-mR, ph = H-mT-mB, n = cfg.xs.length;
+  let vmax = cfg.ymax ?? 0;
+  if (cfg.ymax == null){ cfg.series.forEach(s=>s.vals.forEach(v=>{ if (isFinite(v)) vmax = Math.max(vmax, v); })); (cfg.refs||[]).forEach(r=>vmax=Math.max(vmax,r.v)); vmax = niceMax(vmax*1.04); }
+  const bw = pw/n;
+  const X = i => mL + bw*(i+0.5);
+  const Y = v => mT + ph - (Math.max(vmin, Math.min(v, vmax*1.15)) - vmin)/(vmax-vmin)*ph;
+  const svg = sv('svg',{viewBox:`0 0 ${W} ${H}`, role:'img'});
+  // grid
+  const vmin = cfg.ymin ?? 0;
+  const raw = (vmax - vmin)/5, e10 = Math.pow(10, Math.floor(Math.log10(raw||1))), fr = raw/e10;
+  const step = (fr<=1?1:fr<=2?2:fr<=2.5?2.5:fr<=5?5:10)*e10;
+  vmax = Math.ceil(vmax/step - 1e-9)*step;
+  const ticks = Math.round((vmax-(cfg.ymin ?? 0))/step);
+  for (let i=0;i<=ticks;i++){
+    const v = vmin + (vmax-vmin)*i/ticks, yy = Y(v);
+    svg.append(sv('line',{x1:mL,x2:W-mR,y1:yy,y2:yy,stroke: i===0?'#9FB5C4':'#E2E8F0','stroke-width':1}));
+    const tx = sv('text',{x:mL-8,y:yy+4,'text-anchor':'end','font-size':11,fill:'#5B6B7A','font-family':'IBM Plex Mono, monospace'}); tx.textContent = cfg.yfmt(v); svg.append(tx);
+  }
+  cfg.xs.forEach((x,i)=>{ if (n<=20 && (i%2===0 || n<=12)){ const tx = sv('text',{x:X(i),y:mT+ph+16,'text-anchor':'middle','font-size':11,fill:'#5B6B7A','font-family':'IBM Plex Mono, monospace'}); tx.textContent = x; svg.append(tx);} });
+  // bars
+  const bars = cfg.series.filter(s=>s.bar), nb = bars.length;
+  bars.forEach((s,bi)=>{
+    const w = Math.min(26, (bw-6)/nb);
+    s.vals.forEach((v,i)=>{ if (!(v>0)) return; const x0 = X(i) - (w*nb)/2 + bi*w + 1, y1 = Y(v), y0 = Y(0), hh = Math.max(0, y0-y1);
+      const r = Math.min(3, hh/2, (w-2)/2);
+      const d = `M${x0},${y0} V${y1+r} Q${x0},${y1} ${x0+r},${y1} H${x0+w-2-r} Q${x0+w-2},${y1} ${x0+w-2},${y1+r} V${y0} Z`;
+      svg.append(sv('path',{d, fill: s.colorAt? s.colorAt(i) : s.color, opacity: s.opacity ?? 1}));
+    });
+  });
+  // refs
+  (cfg.refs||[]).forEach(r=>{ const yy = Y(r.v); svg.append(sv('line',{x1:mL,x2:W-mR,y1:yy,y2:yy,stroke:r.color,'stroke-width':1.5,'stroke-dasharray':'5 4'}));
+    const tx = sv('text',{x:W-mR-4,y:yy-5,'text-anchor':'end','font-size':11,fill:r.textColor||'#33424F','font-weight':600}); tx.textContent = r.label; svg.append(tx); });
+  // lines
+  cfg.series.filter(s=>!s.bar).forEach(s=>{
+    let d = '';
+    s.vals.forEach((v,i)=>{ if (!isFinite(v)) return;
+      if (s.step){ const xa = mL + bw*i, xb = mL + bw*(i+1); d += (d? `L${xa},${Y(v)}` : `M${xa},${Y(v)}`) + `L${xb},${Y(v)}`; }
+      else d += (d?'L':'M') + X(i) + ',' + Y(v);
+    });
+    svg.append(sv('path',{d, fill:'none', stroke:s.color, 'stroke-width': s.width||2, 'stroke-dasharray': s.dash? '6 5':'', 'stroke-linejoin':'round','stroke-linecap':'round'}));
+    if (s.dots) s.vals.forEach((v,i)=>{ if (isFinite(v)) svg.append(sv('circle',{cx:X(i),cy:Y(v),r:3.2,fill:s.color,stroke:'#fff','stroke-width':1.5})); });
+    if (s.endLabel){ const i = s.vals.length-1; const tx = sv('text',{x:W-mR+2,y:Y(s.vals[i])+4,'font-size':11,fill:'#33424F'}); }
+  });
+  // status strip
+  if (cfg.status){
+    const yS = mT+ph+24;
+    cfg.status.forEach((st,i)=>{ svg.append(sv('rect',{x:mL+bw*i+1,y:yS,width:bw-2,height:9,rx:2,fill:STC[st]})); });
+  }
+  // hover
+  const cross = sv('line',{x1:0,x2:0,y1:mT,y2:mT+ph,stroke:'#0E2841','stroke-width':1,opacity:0});
+  const hl = sv('rect',{x:0,y:mT,width:bw,height:ph,fill:'#0C688D',opacity:0});
+  svg.insertBefore(hl, svg.firstChild); svg.append(cross);
+  const hit = sv('rect',{x:mL,y:mT,width:pw,height:ph+(cfg.status?34:0),fill:'transparent',tabindex:0});
+  svg.append(hit);
+  const tip = $('tip');
+  const show = (i, evx, evy) => {
+    const lines = cfg.series.filter(s=>!s.bar);
+    if (lines.length && !cfg.barMode){ cross.setAttribute('x1',X(i)); cross.setAttribute('x2',X(i)); cross.setAttribute('opacity',0.35); }
+    hl.setAttribute('x', mL+bw*i); hl.setAttribute('opacity', 0.06);
+    const kids = [el('div',{cls:'t',text: cfg.tipTitle? cfg.tipTitle(i) : cfg.xs[i]})];
+    cfg.series.forEach(s=>{ if (s.noTip) return; const ii = el('i'); ii.style.borderTopColor = s.colorAt? s.colorAt(i): s.color; if (s.dash) ii.style.borderTopStyle='dashed';
+      kids.push(el('div',{cls:'row'},[ii, el('b',{text:(s.fmt||cfg.yfmt)(s.vals[i])}), el('span',{text:s.name})])); });
+    if (cfg.tipExtra) cfg.tipExtra(i).forEach(x=>kids.push(x));
+    tip.replaceChildren(...kids); tip.style.opacity = 1;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = evx + 16, top = evy - th/2;
+    if (left + tw > window.innerWidth - 8) left = evx - tw - 16;
+    tip.style.left = (left + window.scrollX) + 'px'; tip.style.top = Math.max(window.scrollY+8, top + window.scrollY) + 'px';
+  };
+  const hide = () => { cross.setAttribute('opacity',0); hl.setAttribute('opacity',0); tip.style.opacity = 0; };
+  hit.addEventListener('pointermove', ev => { const r = svg.getBoundingClientRect(); const sx = (ev.clientX - r.left) * W / r.width; const i = Math.max(0, Math.min(n-1, Math.floor((sx-mL)/bw))); show(i, ev.clientX, ev.clientY); });
+  hit.addEventListener('pointerleave', hide);
+  let fi = -1;
+  hit.addEventListener('keydown', ev => { if (ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ fi = Math.max(0,Math.min(n-1, fi + (ev.key==='ArrowRight'?1:-1))); const r = svg.getBoundingClientRect(); show(fi, r.left + X(fi)*r.width/W, r.top + r.height/2); ev.preventDefault(); } });
+  hit.addEventListener('blur', hide);
+  host.replaceChildren(svg);
+}
+
+/* ============================================================ render */
+function statusBadge(st){ return el('span',{cls:'badge b-'+st, text:STL[st]}); }
+function kpi(l, n, s, g){ return el('div',{cls:'kpi'+(g?' g':'')},[el('div',{cls:'l',text:l}), el('div',{cls:'n',text:n}), el('div',{cls:'s',text:s})]); }
+
+function render(){
+  const p = params();
+  const G = simulate(p, true), C = simulate(p, false);
+  const last = G[N-1], lastC = C[N-1];
+  const xs = G.map(r=>'Y'+r.t);
+  const F0 = p.usd*p.fx;
+  $('flatRow').style.display = p.basis==='flat' ? '' : 'none';
+
+  /* --- KPIs --- */
+  const cumG = G.reduce((s,r)=>s+r.newG,0), cumL = G.reduce((s,r)=>s+r.newLoans,0);
+  const peakE = Math.max(...G.map(r=>r.Eend));
+  const reach = G.find(r=>r.permitted >= p.rungs[p.rungs.length-1].x - 1e-9);
+  const minCap = Math.min(...G.map(r=>r.capR));
+  const nTrig = {AMBER:0,RED:0,BLACK:0}; G.forEach(r=>{ if (nTrig[r.st]!=null) nTrig[r.st]++; });
+  const cagr = Math.pow(Math.max(last.Fend,1e-9)/F0, 1/N) - 1;
+  const usdNow = last.Fend/p.fx, usdDep = last.Fend/(p.fx*Math.pow(1+p.dep,N));
+  const protect = last.Fend - lastC.Fend;
+  const stressYrs = G.map((r,i)=>i).filter(i=>G[i].nrate > p.tA + 1e-12);
+  const netCl = R => stressYrs.reduce((a,i)=>a + R[i].nrate*R[i].aE, 0);
+  const clG = netCl(G), clC = netCl(C), avoided = clC - clG;
+  const nT = nTrig.AMBER+nTrig.RED+nTrig.BLACK;
+  const k = $('kpis');
+  k.replaceChildren(
+    kpi('Fund, year '+N+' ('+(p.y0+N-1)+')', money(last.Fend,N,p), 'from '+money(F0,0,p)+' · '+pct(cagr)+' a year in PKR · US$'+usdNow.toFixed(0)+'M at today’s rate, US$'+usdDep.toFixed(0)+'M after depreciation'),
+    kpi('Top rung reached', reach ? reach.permitted.toFixed(1)+'x in Y'+reach.t : 'Not reached', 'effective leverage in year '+N+': '+last.eff.toFixed(2)+'x · calendar earliest Y'+p.rungs[p.rungs.length-1].e),
+    kpi('Loans enabled over '+N+' years', money(cumL,0,p), 'on '+money(cumG,0,p)+' of guarantees issued · '+money(last.loans,N,p)+' of loans outstanding in year '+N, true),
+    kpi('Stress claims avoided by guardrails', stressYrs.length ? money(Math.max(0,avoided),0,p) : 'No stress',
+      !stressYrs.length ? 'claims stay inside appetite; governed and calendar-only paths coincide' :
+      'net claims in the '+stressYrs.length+' years above appetite: '+money(clG,0,p)+' governed vs '+money(clC,0,p)+' calendar-only · year-'+N+' fund '+(protect>=0?'+':'−')+money(Math.abs(protect),N,p)+' vs calendar-only', true)
+  );
+
+  /* --- Chart 1: fund --- */
+  const fv = G.map(r=>conv(r.Fend,r.t,p)), cv = C.map(r=>conv(r.Fend,r.t,p));
+  const floorB = G.map(r=>conv(r.ref*p.fB, r.t, p)), refL = G.map(r=>conv(r.ref, r.t, p));
+  const ufmt = v => UNIT==='pkr' ? v.toFixed(v>=100?0:1) : v.toFixed(0);
+  legend($('lg1'), [{name:'Fund, governed ladder',color:'#0C688D'},{name:'Fund, calendar ladder with no triggers',color:'#7F7F7F',dash:true},{name:'Reference capital',color:'#39A935',dash:true},{name:'Suspend floor ('+pct(p.fB,0)+')',color:'#C00000',dash:true}]);
+  chart($('c1'), {xs, yfmt:ufmt, H:300,
+    series:[{name:'Governed',color:'#0C688D',vals:fv,width:2.5,dots:true},{name:'Calendar only',color:'#7F7F7F',vals:cv,dash:true},{name:'Reference capital',color:'#39A935',vals:refL,dash:true,width:1.5},{name:'Suspend floor',color:'#C00000',vals:floorB,dash:true,width:1.5}],
+    tipTitle:i=>'Year '+(i+1)+' · '+(p.y0+i)+' · '+unitLabel(),
+    tipExtra:i=>[el('div',{cls:'st'},[statusBadge(G[i].st), document.createTextNode('  '+(G[i].action||''))])]
+  });
+  $('s1p').textContent = 'Ring-fenced fund at each year end, '+unitLabel()+', under the governed ladder against the same ladder run on the calendar alone with no stress triggers.';
+  const firstTrig = G.find(r=>r.st!=='GREEN');
+  $('s1c').replaceChildren(
+    el('b',{text:'Reading: '}),
+    document.createTextNode(
+      'the fund compounds at '+pct(cagr)+' a year in PKR to '+money(last.Fend,N,p)+' by '+(p.y0+N-1)+
+      (firstTrig ? '. The first trigger fires in year '+firstTrig.t+' ('+STL[firstTrig.st]+': '+firstTrig.reasons.join(', ')+'). ' : '. No trigger fires: claims stay inside appetite throughout. ') +
+      'Break-even net claim rate at 3.0x is '+pct(breakeven(p,3.0),1)+' against a priced EL of '+pct(p.pricedEL,2)+', so the fund absorbs about '+(breakeven(p,3.0)/p.pricedEL).toFixed(1)+'× the expected loss before any capital is touched. '+
+      (stressYrs.length ? 'In the '+stressYrs.length+' years when claims run above appetite, the governed fund absorbs '+money(clG,0,p)+' of net claims against '+money(clC,0,p)+' on the calendar-only ladder, because the book shrinks while losses are high. After a short shock this can cost some later upside; that is the price of not betting the fund on the shock being short.' : '')));
+
+  /* --- Chart 2: leverage --- */
+  legend($('lg2'), [{name:'Calendar ladder (earliest)',color:'#7F7F7F',dash:true},{name:'Permitted rung (governed)',color:'#0C688D'},{name:'Effective leverage',color:'#39A935'}]);
+  const lmax = Math.max(3.5, ...G.map(r=>r.eff), ...p.rungs.map(r=>r.x));
+  chart($('c2'), {xs, yfmt:v=>v.toFixed(1)+'x', ymax: Math.ceil(lmax*2)/2, H:290, status:G.map(r=>r.st),
+    series:[{name:'Calendar ladder',color:'#7F7F7F',vals:G.map(r=>r.calRung),step:true,dash:true,fmt:v=>v.toFixed(1)+'x'},
+            {name:'Permitted rung',color:'#0C688D',vals:G.map(r=>r.permitted),step:true,width:2.5,fmt:v=>v.toFixed(1)+'x'},
+            {name:'Effective leverage',color:'#39A935',vals:G.map(r=>r.eff),dots:true,fmt:v=>v.toFixed(2)+'x'}],
+    tipTitle:i=>'Year '+(i+1)+' · '+(p.y0+i),
+    tipExtra:i=>[el('div',{cls:'st'},[statusBadge(G[i].st), document.createTextNode('  '+(G[i].action||''))])]
+  });
+
+  /* --- Claims multipliers --- */
+  renderMults(p, G);
+  legend($('lg3'), [{name:'Net claim rate (PD × LGD)',color:'#0C688D',box:true},{name:'Priced EL (calibrated)',color:'#39A935',dash:true},{name:'Watch / Step down / Suspend thresholds',color:'#BF9000',dash:true}]);
+  const nr = G.map(r=>r.nrate*100);
+  chart($('c3'), {xs, yfmt:v=>v.toFixed(1)+'%', ymax: niceMax(Math.max(p.tB*100*1.12, ...nr)*1.02), H:280, barMode:true, status:G.map(r=>r.st),
+    series:[{name:'Net claim rate',color:'#0C688D',bar:true,vals:nr,fmt:v=>v.toFixed(2)+'%'},
+            {name:'Gross claim rate (PD)',color:'#4FA0BC',vals:G.map(r=>r.pd*100),noLine:true,fmt:v=>v.toFixed(2)+'%',hidden:true}].filter(s=>!s.hidden),
+    refs:[{v:p.pricedEL*100,label:'Priced EL '+pct(p.pricedEL,2),color:'#39A935'},{v:p.tA*100,label:'Watch '+pct(p.tA,1),color:'#BF9000'},{v:p.tR*100,label:'Step down '+pct(p.tR,1),color:'#C00000'},{v:p.tB*100,label:'Suspend '+pct(p.tB,1),color:'#0E2841'}],
+    tipTitle:i=>'Year '+(i+1)+' · PD ×'+MULT[i],
+    tipExtra:i=>[el('div',{cls:'row'},[el('i'), el('b',{text:pct(G[i].pd,2)}), el('span',{text:'Gross claim rate (PD)'})]),
+                 el('div',{cls:'row'},[el('i'), el('b',{text: isFinite(G[i].ic)? G[i].ic.toFixed(2)+'x':'n/a'}), el('span',{text:'Income cover'})]),
+                 el('div',{cls:'st'},[statusBadge(G[i].st), document.createTextNode('  '+(G[i].action||''))])]
+  });
+
+  /* --- Window table --- */
+  renderWindows(p);
+
+  /* --- Chart 5: capacity --- */
+  legend($('lg5'), [{name:'Guarantees outstanding',color:'#4FA0BC',box:true},{name:'Loans supported',color:'#39A935'},{name:'Fund',color:'#0E2841'}]);
+  chart($('c5'), {xs, yfmt:ufmt, H:300,
+    series:[{name:'Guarantees outstanding',color:'#4FA0BC',bar:true,vals:G.map(r=>conv(r.Eend,r.t,p))},
+            {name:'Loans supported',color:'#39A935',vals:G.map(r=>conv(r.loans,r.t,p)),dots:true,width:2.5},
+            {name:'Fund',color:'#0E2841',vals:G.map(r=>conv(r.Fend,r.t,p)),width:2}],
+    tipTitle:i=>'Year '+(i+1)+' · '+unitLabel(),
+    tipExtra:i=>[el('div',{cls:'row'},[el('i'), el('b',{text:ufmt(conv(G[i].newG,G[i].t,p))}), el('span',{text:'New guarantees issued'})]),
+                 el('div',{cls:'row'},[el('i'), el('b',{text:ufmt(conv(G[i].newLoans,G[i].t,p))}), el('span',{text:'New loans enabled'})])]
+  });
+  renderLadder(p, G);
+  renderTM(p);
+  renderSG(p);
+  renderYT(p, G);
+  window.__last = {p, G, C};
+}
+function breakeven(p, L){ const Lu = L*p.util; return (p.y - p.m + p.feeFund*Lu)/Lu; }
+
+function renderMults(p, G){
+  const box = $('mults'); box.replaceChildren();
+  box.append(el('span',{cls:'lab',text:'Year'}));
+  for (let i=0;i<N;i++) box.append(el('span',{cls:'yr',text:'Y'+(i+1)}));
+  box.append(el('span',{cls:'lab',text:'PD multiplier'}));
+  for (let i=0;i<N;i++){
+    const inp = el('input',{type:'number',step:'0.1',min:'0',value:String(MULT[i]),'aria-label':'PD multiplier year '+(i+1)});
+    if (MULT[i]>1.05) inp.classList.add('hot'); if (MULT[i]===0) inp.classList.add('zero');
+    if (ZERO[i]) { inp.style.borderColor='#C00000'; inp.title='Zero recovery this year'; }
+    inp.addEventListener('change',()=>{ const v = parseFloat(inp.value); MULT[i] = isFinite(v)&&v>=0 ? v : 0; activePreset=''; renderPresets(); render(); });
+    box.append(inp);
+  }
+  box.append(el('span',{cls:'lab',text:'Zero recovery'}));
+  for (let i=0;i<N;i++){ const c = el('input',{type:'checkbox','aria-label':'Zero recovery year '+(i+1)}); c.checked = ZERO[i] || p.zero; c.disabled = p.zero; c.style.height='14px'; c.style.accentColor='#C00000';
+    c.addEventListener('change',()=>{ ZERO[i] = c.checked; activePreset=''; renderPresets(); render(); }); box.append(c); }
+  box.append(el('span',{cls:'lab',text:'Net claim rate'}));
+  for (let i=0;i<N;i++) box.append(el('span',{cls:'el',text:(G[i].nrate*100).toFixed(1)}));
+}
+function renderPresets(){
+  const box = $('presets'); box.replaceChildren();
+  for (const [key,pr] of Object.entries(PRESETS)){
+    const b = el('button',{cls:'btn sm'+(activePreset===key?' on':''),text:pr.name,type:'button'});
+    b.addEventListener('click',()=>{ MULT = Array.from({length:N},(_,i)=>pr.m(i+1)); ZERO = Array.from({length:N},(_,i)=>pr.z? pr.z(i+1) : false); $('lgdmode').value = pr.zero?'zero':'base'; activePreset = key; renderPresets(); render(); });
+    box.append(b);
+  }
+}
+function renderWindows(p){
+  const P = p.P, t = $('wtab');
+  const head = el('tr',{},['Window','Capital, US$M','Share','Cover','Tenor, yrs','PD','LGD','EL = PD × LGD','Fee (v0.7)','Run-off a year','Loans per 1 of guarantee','Share of expected claims'].map((h,i)=>el('th',{cls:i>0?'n':'',text:h})));
+  const maxEL = Math.max(...P.rows.map(r=>r.EL));
+  const totEL = P.rows.reduce((s,r)=>s+r.s*r.EL,0);
+  const body = P.rows.map((r,i)=>{
+    const ti = (key, step) => { const inp = el('input',{cls:'ti',type:'number',step:String(step),value:String(WIN[i][key])}); inp.addEventListener('change',()=>{ const v=parseFloat(inp.value); if(isFinite(v)&&v>=0){WIN[i][key]=v;} render(); }); return inp; };
+    const bar = el('div',{cls:'elbar'},[el('div',{cls:'b'}), el('span',{text:pct(r.EL,2)})]); bar.firstChild.style.width = (r.EL/maxEL*60)+'px';
+    return el('tr',{},[
+      el('td',{},[el('span',{cls:'id',text:r.id}), document.createTextNode(r.name)]),
+      el('td',{cls:'n'},[ti('alloc',0.25)]), el('td',{cls:'n',text:pct(r.s,0)}),
+      el('td',{cls:'n'},[ti('cover',5)]), el('td',{cls:'n'},[ti('tenor',0.5)]),
+      el('td',{cls:'n'},[ti('pd',0.1)]), el('td',{cls:'n'},[ti('lgd',1)]),
+      el('td',{cls:'n'},[bar]), el('td',{cls:'n',text:pct(r.fee,2)}), el('td',{cls:'n',text:pct(r.ro,0)}),
+      el('td',{cls:'n',text:(1/(r.cover/100)).toFixed(2)+'x'}), el('td',{cls:'n',text:pct(r.s*r.EL/totEL,0)})
+    ]);
+  });
+  const tot = el('tr',{cls:'tot'},[el('td',{text:'Portfolio (allocation-weighted)'}), el('td',{cls:'n',text:P.tot.toFixed(2)}), el('td',{cls:'n',text:'100%'}), el('td',{cls:'n',text:pct(P.cover,1)}), el('td',{cls:'n',text:'–'}), el('td',{cls:'n',text:pct(P.pd,2)}), el('td',{cls:'n',text:pct(P.lgd,1)}), el('td',{cls:'n',text:pct(P.el,2)}), el('td',{cls:'n',text:pct(P.fee,2)}), el('td',{cls:'n',text:pct(P.runoff,0)}), el('td',{cls:'n',text:P.loanMult.toFixed(2)+'x'}), el('td',{cls:'n',text:'100%'})]);
+  const thead = el('thead',{},[head]), tbody = el('tbody',{},body.concat([tot]));
+  t.replaceChildren(thead, tbody);
+  const top = [...P.rows].sort((a,b)=>b.s*b.EL - a.s*a.EL).slice(0,3);
+  $('s4c').replaceChildren(el('b',{text:'Calibrated portfolio: '}), document.createTextNode(
+    'PD '+pct(P.pd,2)+', LGD '+pct(P.lgd,1)+', expected net claim rate '+pct(P.el,2)+' a year on guarantees outstanding'+
+    (p.basis==='flat' ? ' (the model is currently using the flat override of '+pct(p.flat,2)+')' : '')+
+    ' (gross claims, before recoveries, '+pct(P.pd,2)+'). Under PD ×1.5 the net rate is '+pct(P.el*1.5,2)+' and under PD ×2 it is '+pct(P.el*2,2)+', against a Watch level of '+pct(p.tA,1)+' and Step down at '+pct(p.tR,1)+'. '+
+    top.map(r=>r.id).join(', ')+' carry '+pct(top.reduce((s,r)=>s+r.s*r.EL,0)/totEL,0)+' of expected claims. The fee to the fund is '+pct(p.feeFund,2)+' of guarantees outstanding ('+$('feemode').selectedOptions[0].text+').'));
+}
+function renderLadder(p, G){
+  const t = $('ltab');
+  const hs = ['Rung','Earliest year','Reached (governed)','Guarantees per 1 of fund','Loans per 1 of fund','Guarantees at year-'+N+' fund','Loans at year-'+N+' fund','Income cover at priced EL','Break-even net claim rate','Headroom over priced EL'];
+  const last = G[N-1];
+  const rows = p.rungs.map((r,i)=>{
+    const Lu = r.x*p.util, be = breakeven(p, r.x), ic = (p.y - p.m + p.feeFund*Lu)/(p.pricedEL*Lu);
+    const reached = G.find(g=>g.permitted >= r.x - 1e-9);
+    return el('tr',{},[el('td',{},[el('b',{text:r.x.toFixed(1)+'x'})]), el('td',{cls:'n',text:'Y'+r.e+' · '+(p.y0+r.e-1)}), el('td',{cls:'n',text: reached? 'Y'+reached.t+' · '+reached.year : 'not reached'}),
+      el('td',{cls:'n',text:Lu.toFixed(2)+'x'}), el('td',{cls:'n',text:(Lu*p.loanMult).toFixed(1)+'x'}),
+      el('td',{cls:'n',text:money(last.Fend*Lu,N,p)}), el('td',{cls:'n',text:money(last.Fend*Lu*p.loanMult,N,p)}),
+      el('td',{cls:'n',text:ic.toFixed(2)+'x'}), el('td',{cls:'n',text:pct(be,1)}), el('td',{cls:'n',text:(be/p.pricedEL).toFixed(1)+'×'})]);
+  });
+  t.replaceChildren(el('thead',{},[el('tr',{},hs.map((h,i)=>el('th',{cls:i>0?'n':'',text:h})))]), el('tbody',{},rows));
+}
+function renderTM(p){
+  const cards = [
+    {st:'GREEN', title:'Within Appetite', cond:['Net claims ≤ ', pct(p.tA,1), '; capital ≥ ', pct(p.fA,0), ' of reference; income cover ≥ ', p.hurdle.toFixed(2)+'x'],
+      act:['Hold the rung; step up when every gate is met','Business as usual: monthly PAR, quarterly trigger test','Annual re-pricing to observed EL'], who:'Credit Committee · BRC approves step-ups'},
+    {st:'AMBER', title:'Watch: Slow the Ladder', cond:['Net claims > ', pct(p.tA,1), ', or capital < ', pct(p.fA,0), ', or income cover < ', p.hurdle.toFixed(2)+'x'],
+      act:['Claims-only Watch: step up only after '+(2*p.season)+' years at the rung (double seasoning), on re-priced fees','Capital or income-cover Watch: no step-up at all','Re-price new guarantees to observed EL; tighten eligibility on the worst windows and PFIs','Window brake where claims > 1.5× priced EL'], who:'Credit Committee · report to BRC'},
+    {st:'RED', title:'Step Down One Rung', cond:['Net claims ≥ ', pct(p.tR,1), ', or capital < ', pct(p.fR,0), ', or income cover < 1.00x'],
+      act:['Automatic: permitted leverage falls one rung next year','Cover cut on breaching windows; re-price','Re-step only after '+p.cool+' green years and every gate','Half the management fee deferred (proposed)'], who:'Automatic · BRC within 30 days · Steering Committee informed'},
+    {st:'BLACK', title:'Suspend New Issuance', cond:['Net claims ≥ ', pct(p.tB,1), ', or capital < ', pct(p.fB,0), ' (v0.7 trigger)'],
+      act:['Run-off only: existing guarantees honoured, none issued','Trustee stops registering new guarantees','Recovery plan to the Steering Committee within 90 days','Re-open at '+p.rungs[0].x.toFixed(1)+'x after '+p.cool+' green years'], who:'Automatic · Trustee enforces · Steering Committee'}
+  ];
+  $('tm').replaceChildren(...cards.map(c=>{
+    const cond = el('div',{cls:'cond'}); c.cond.forEach((s,i)=>cond.append(i%2? el('b',{text:s}) : document.createTextNode(s)));
+    const d = el('div',{cls:'c'},[statusBadge(c.st), el('h4',{text:c.title}), cond, el('ul',{},c.act.map(a=>el('li',{text:a}))), el('div',{cls:'who',text:c.who})]);
+    d.style.borderTopColor = STC[c.st]; return d;
+  }));
+  const gates = [
+    ['Calendar', 'the next rung’s earliest year has arrived'],
+    ['Seasoning', p.season+' years at the current rung'],
+    ['Clean record', 'a green year, and '+p.cool+' consecutive green years after any step-down or suspension'],
+    ['Capital intact', 'fund ≥ '+pct(p.fA,0)+' of reference capital'],
+    ['Income cover', 'forward cover at the next rung ≥ '+p.hurdle.toFixed(2)+'x, tested at the worst of this year’s claim rate, the two-year average and the priced EL'],
+    ['Decision', 'proposed by the Credit Committee, approved by the Board Risk Committee; rungs above 2.0x ratified by the Steering Committee']
+  ];
+  $('gates').replaceChildren(el('b',{text:'Six gates to step up (all must hold): '}), ...gates.flatMap((g,i)=>[el('b',{text:(i?' · ':'')+(i+1)+'. '+g[0]+': '}), document.createTextNode(g[1])]));
+  $('g5').replaceChildren(...gates.map(g=>el('li',{},[el('b',{text:g[0]+': '}), document.createTextNode(g[1])])));
+}
+function renderSG(p){
+  const Ls = [1.0,1.5,2.0,2.5,3.0,3.5,4.0];
+  const rates = []; for (let r=1.0; r<=7.0001; r+=0.5) rates.push(r/100);
+  const pe = p.basis==='flat'? p.flat : p.pricedEL;
+  let baseIdx = 0, bd = 1; rates.forEach((r,i)=>{ if (Math.abs(r-pe)<bd){bd=Math.abs(r-pe); baseIdx=i;} });
+  const head = el('tr',{},[el('th',{text:'Net claim rate'}), ...Ls.map(L=>el('th',{cls:'n',text:L.toFixed(1)+'x'+(L>3?' (above ceiling)':'')}))]);
+  const body = rates.map((r,ri)=>{
+    const tr = el('tr',{cls: ri===baseIdx?'base':''},[el('td',{cls:'rl',text:pct(r,1)+(ri===baseIdx?'  ≈ priced EL':'')})]);
+    Ls.forEach(L=>{ const Lu = L*p.util; const g = p.y - p.m + Lu*(p.feeFund - r); const ic = (p.y-p.m+p.feeFund*Lu)/(r*Lu);
+      const td = el('td',{cls:'cell',text:(g>=0?'+':'')+(g*100).toFixed(1)+'%'});
+      if (ic >= p.hurdle){ const a = Math.min(1, g/(p.y)); td.style.background = `rgba(12,104,141,${0.10+0.30*Math.max(0,a)})`; }
+      else if (ic >= 1) td.style.background = '#F4E6B8'; else { td.style.background = '#F2C4C4'; td.style.color = '#7A0000'; }
+      if (L>3) td.style.opacity = 0.6;
+      tr.append(td); });
+    return tr;
+  });
+  $('sg').replaceChildren(el('thead',{},[head]), el('tbody',{},body));
+}
+let YT_ROWS = [];
+function renderYT(p, G){
+  const cols = [
+    ['Year', r=>'Y'+r.t+' · '+r.year, 0],
+    ['Status', r=>r.st, 0, true],
+    ['Committee decision for next year', r=>r.action, 0],
+    ['Calendar rung', r=>r.calRung.toFixed(1)+'x', 1],
+    ['Permitted', r=>r.permitted.toFixed(1)+'x', 1],
+    ['Effective leverage', r=>r.eff.toFixed(2)+'x', 1],
+    ['Opening fund', r=>r.Fopen, 2],
+    ['Investment income', r=>r.inv, 2],
+    ['Management fee', r=>-r.mg, 2],
+    ['Fee to fund', r=>r.fees, 2],
+    ['Fee rate on book', r=>pct(r.feeRate,2), 1],
+    ['Gross claims', r=>-r.gross, 2],
+    ['Recoveries', r=>r.rec, 2],
+    ['FIL return', r=>-r.fil, 2],
+    ['Closing fund', r=>r.Fend, 2],
+    ['Closing fund, US$M (today)', r=>r.Fend/p.fx, 3],
+    ['Closing fund, US$M (depreciated)', r=>r.Fend/(p.fx*r.deprec), 3],
+    ['Guarantees issued', r=>r.newG, 2],
+    ['Guarantees outstanding', r=>r.Eend, 2],
+    ['Loans supported', r=>r.loans, 2],
+    ['PD', r=>pct(r.pd,2), 1],
+    ['Net claim rate', r=>pct(r.nrate,2), 1],
+    ['Income cover', r=>isFinite(r.ic)? r.ic.toFixed(2)+'x':'n/a', 1],
+    ['Capital ratio', r=>pct(r.capR,0), 1]
+  ];
+  const fmtN = v => (v<0?'(':'') + Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0}) + (v<0?')':'');
+  const head = el('tr',{},cols.map((c,i)=>el('th',{cls:c[2]?'n':'',text:c[0]})));
+  const body = G.map(r=>el('tr',{},cols.map(c=>{ const v = c[1](r);
+    if (c[3]) return el('td',{},[statusBadge(v)]);
+    if (c[2]===2) return el('td',{cls:'n',text:fmtN(v)});
+    if (c[2]===3) return el('td',{cls:'n',text:v.toFixed(1)});
+    return el('td',{cls:c[2]?'n':'',text:v}); })));
+  const tot = el('tr',{cls:'tot'},cols.map((c,i)=>{
+    const sumKeys = {7:'inv',8:'mg',9:'fees',11:'gross',12:'rec',13:'fil',17:'newG'};
+    if (i===0) return el('td',{text:'20-year total'});
+    if (sumKeys[i]){ const s = G.reduce((a,r)=>a+r[sumKeys[i]],0); return el('td',{cls:'n',text:fmtN([8,11,13].includes(i)?-s:s)}); }
+    return el('td',{});
+  }));
+  $('ytab').replaceChildren(el('thead',{},[head]), el('tbody',{},body.concat([tot])));
+  $('s9p').textContent = 'Amounts in PKR million unless shown otherwise; outflows in brackets. Fund at today’s rate of PKR '+p.fx+' per US$ and after '+pct(p.dep,1)+' a year depreciation.';
+  YT_ROWS = [cols.map(c=>c[0])].concat(G.map(r=>cols.map(c=>{ const v=c[1](r); return typeof v==='number'? v.toFixed(2) : v; })));
+}
+
+/* ============================================================ wiring */
+function exportCSV(){
+  const esc = s => { s = String(s); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
+  const csv = YT_ROWS.map(r=>r.map(esc).join(',')).join('\n');
+  const a = el('a',{href:URL.createObjectURL(new Blob([csv],{type:'text/csv'})), download:'NCGCL_Clean_Air_Ring_Fenced_Fund_Projection.csv'});
+  document.body.append(a); a.click(); a.remove();
+}
+function unitSwitch(){
+  const kp = $('kpis');
+  const box = el('div',{cls:'presets',style:'margin:0 0 -8px;align-items:center'},[el('span',{text:'Show amounts in',style:'font-size:12px;color:var(--ink-600);margin-right:4px'})]);
+  [['pkr','PKR billion'],['usd','US$ million, today’s rate'],['usdd','US$ million, after depreciation']].forEach(([k,lab])=>{
+    const b = el('button',{cls:'btn sm'+(UNIT===k?' on':''),type:'button',text:lab,'data-u':k});
+    b.addEventListener('click',()=>{ UNIT=k; box.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x.dataset.u===UNIT)); render(); });
+    box.append(b);
+  });
+  kp.parentNode.insertBefore(box, kp);
+}
+function defaults(){
+  const D = {usd:25,fx:277.8,y:10,m:1,dep:5,y0:2028,util:90,ramp:50,lag:2,season:2,flat:2.5,tA:3,tR:4,tB:6,hurdle:1.25,fA:100,fR:90,fB:75,cool:2};
+  for (const [k,v] of Object.entries(D)) $(k).value = v;
+  RUNGS0.forEach((r,i)=>{ $('rx'+i).value = r.x; $('re'+i).value = r.e; });
+  $('feemode').value='risk'; $('reprice').checked=true; $('cbasis').value='cal'; $('lgdmode').value='base'; $('floorbasis').value='pkr'; $('fil').checked=false;
+  WIN = JSON.parse(JSON.stringify(WIN0)); MULT = Array.from({length:N},(_,i)=>PRESETS.base.m(i+1)); activePreset='base'; ZERO = Array(N).fill(false);
+}
+buildLadderInputs();
+unitSwitch();
+renderPresets();
+$('panel').addEventListener('input', ev => { if (ev.target.matches('input,select')) render(); });
+$('panel').addEventListener('change', ev => { if (ev.target.id==='lgdmode'){ activePreset=''; renderPresets(); } render(); });
+$('reset').addEventListener('click', ()=>{ defaults(); renderPresets(); render(); });
+$('resetW').addEventListener('click', ()=>{ WIN = JSON.parse(JSON.stringify(WIN0)); render(); });
+$('csv').addEventListener('click', exportCSV);
+window.addEventListener('resize', ()=>{});
+render();
+</script>
+</body>
+</html>
